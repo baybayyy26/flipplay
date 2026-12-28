@@ -1,22 +1,21 @@
-# FlipPlay — Modul 2 (JavaScript & API Publik)
+# FlipPlay — Modul 3 (PHP OOP)
 
 > *Watch. Read. Find your vibe.*
 
-Lanjutan landing page Modul 1 dengan JavaScript: manipulasi DOM, event handler, dan halaman **The Vibe Grid** yang mengambil katalog anime dari API publik menggunakan `fetch` lengkap dengan loading dan error state.
+Prototipe backend FlipPlay yang berjalan di terminal, menerapkan konsep OOP PHP: class, inheritance, encapsulation, dan namespace.
 
 ## Menjalankan
 
 ```bash
-npm install
-npm run build   # membuat src/output.css dari Tailwind
-npm start       # http://127.0.0.1:5173
+php index.php
 ```
 
 ## Struktur
 
 | File | Fungsi |
 | --- | --- |
-| `src/index.html`, `src/landing.js` | Landing page dan menu responsif |
-| `src/vibe.html`, `src/vibe.js` | The Vibe Grid: mengambil dan menampilkan data anime |
-| `src/main.css` → `src/output.css` | Sumber dan hasil build Tailwind CSS |
-| `server.cjs` | Server statis sederhana untuk menjalankan halaman |
+| `src/Models/Media.php` | Class induk untuk semua konten |
+| `src/Models/Anime.php`, `Drama.php`, `Manga.php`, `LightNovel.php` | Turunan `Media` per tipe konten |
+| `src/Models/User.php` | Pengguna beserta Vibe List-nya |
+| `src/Services/VibeGrid.php` | Kumpulan media: tambah, cari judul, dan tampilkan detail |
+| `index.php` | Skenario simulasi yang dijalankan di terminal |
