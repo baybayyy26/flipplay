@@ -5,7 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Facades\Storage;
 
 // Model Media = class Media dari Modul 3, tapi sekarang terhubung ke table "media".
 class Media extends Model
@@ -22,6 +24,8 @@ class Media extends Model
         'rating',
         'creator',
         'total_units',
+        'owner_id',   /// [MODUL 5 - CREATOR STUDIO] diisi otomatis dari user yang login line 27
+        'cover_path', /// [MODUL 5 - FILE UPLOAD] path file cover line 28
     ];
 
     // Casting: genres (JSON di database) otomatis jadi array PHP, rating jadi float
@@ -38,6 +42,18 @@ class Media extends Model
     public function users(): BelongsToMany /// B_L2
     {
         return $this->belongsToMany(User::class)->withTimestamps();
+    }
+
+    /// [MODUL 5 - CREATOR STUDIO] creator pemilik konten ini (kebalikan dari User::ownedMedia) line 48 - 51
+    public function owner(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'owner_id');
+    }
+
+    /// [MODUL 5 - CREATOR STUDIO] apakah media ini milik user tertentu line 54 - 57
+    public function isOwnedBy(User $user): bool
+    {
+        return $this->owner_id === $user->id;
     }
 
     // ---------- ACCESSOR & MUTATOR (modul 2.4) ----------
@@ -68,6 +84,14 @@ class Media extends Model
                 'light_novel'    => 'volume',
                 default          => 'unit',
             },
+        );
+    }
+
+    /// [MODUL 5 - FILE UPLOAD] URL publik cover: "covers/abc.jpg" -> "http://127.0.0.1:8000/storage/covers/abc.jpg" line 91 - 96
+    protected function coverUrl(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->cover_path ? Storage::disk('public')->url($this->cover_path) : null,
         );
     }
 

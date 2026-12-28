@@ -15,6 +15,7 @@ class UserResource extends JsonResource
             'id'       => $this->id,
             'name'     => $this->name,
             'username' => $this->username,
+            'role'     => $this->role, /// [MODUL 5 - ROLE] user / creator line 18
 
             
             'added_at' => $this->whenPivotLoaded('media_user', function () {

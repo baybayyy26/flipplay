@@ -24,6 +24,15 @@ class MediaResource extends JsonResource
             'total_units'  => $this->total_units,
             'unit_label'   => $this->unit_label,    
 
+            /// [MODUL 5 - FILE UPLOAD] link gambar yang bisa langsung dibuka di browser line 28
+            'cover_url'    => $this->cover_url,
+
+            /// [MODUL 5 - CREATOR STUDIO] creator pemilik konten (muncul kalau relasi owner dimuat) line 31 - 34
+            'owner'        => $this->whenLoaded('owner', fn () => $this->owner ? [
+                'id'       => $this->owner->id,
+                'username' => $this->owner->username,
+            ] : null),
+
             // hanya muncul kalau media ini diambil LEWAT vibe list user (data pivot)
             'added_to_vibe_list_at' => $this->whenPivotLoaded('media_user', function () {
                 return $this->pivot->created_at?->toDateTimeString();

@@ -40,6 +40,12 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        /// [MODUL 5 - JWT] guard "api" memakai driver jwt (tymon/jwt-auth) line 45 - 48
+        'api' => [
+            'driver' => 'jwt',
+            'provider' => 'users',
+        ],
     ],
 
     /*

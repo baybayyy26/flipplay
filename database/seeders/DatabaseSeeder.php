@@ -10,8 +10,8 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            UserSeeder::class,   // 2 user: baybay (id 1), vibetester (id 2)
-            MediaSeeder::class,  // 7 media dari simulasi Modul 3 (id 1-7)
+            UserSeeder::class,   // 3 user: baybay (id 1, creator), vibetester (id 2, user), studiolain (id 3, creator)
+            MediaSeeder::class,  // 7 media dari simulasi Modul 3 (id 1-7), pemilik: baybay
         ]);
         // Vibe list sengaja dibiarkan kosong supaya bisa didemokan lewat Postman
     }

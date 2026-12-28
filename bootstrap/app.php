@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\RoleMiddleware;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -15,7 +17,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        //
+        /// [MODUL 5 - MIDDLEWARE] daftarkan RoleMiddleware dengan nama alias "role" line 21 - 23
+        $middleware->alias([
+            'role' => RoleMiddleware::class,
+        ]);
+
+        // API tidak punya halaman login, jadi tamu TIDAK di-redirect (cukup dibalas 401 JSON)
+        $middleware->redirectGuestsTo(fn (Request $request) => $request->is('api/*') ? null : '/');
     })
     ->withExceptions(function (Exceptions $exceptions) {
         // [ERROR HANDLING - modul 4.6]
@@ -23,6 +31,15 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request, Throwable $e) => $request->is('api/*') || $request->expectsJson()
         );
+
+        /// [MODUL 5 - MIDDLEWARE] tanpa token / token salah / token sudah logout -> 401 JSON line 36 - 42
+        $exceptions->render(function (AuthenticationException $e, Request $request) {
+            if ($request->is('api/*')) {
+                return response()->json([
+                    'message' => 'Unauthenticated. Silakan login dan kirim Bearer Token.',
+                ], 401);
+            }
+        });
 
         // 404 dengan pesan yang jelas, misalnya "Media dengan id 99 tidak ditemukan"
         $exceptions->render(function (NotFoundHttpException $e, Request $request) {

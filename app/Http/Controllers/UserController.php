@@ -8,6 +8,7 @@ use App\Http\Resources\UserResource;
 use App\Models\Media;
 use App\Models\User;
 use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Http\Exceptions\HttpResponseException;
 
 
 
@@ -36,7 +37,8 @@ class UserController extends Controller
 
     public function addToVibeList(AddToVibeListRequest $request, User $user) ///  E_L2 40-67
     {
-        
+        $this->ensureSelf($user); /// [MODUL 5 - PROTECTED] hanya boleh mengubah vibe list sendiri line 40
+
         if ($user->media()->where('media_id', $request->media_id)->exists()) {
             return response()->json([
                 'message' => 'Media sudah ada di Vibe List',
@@ -65,6 +67,8 @@ class UserController extends Controller
 
     public function removeFromVibeList(User $user, Media $media) /// E_L3 71-86
     {
+        $this->ensureSelf($user); /// [MODUL 5 - PROTECTED] hanya boleh mengubah vibe list sendiri line 70
+
         $removed = $user->media()->detach($media->id); /// E_L3
 
 
@@ -77,5 +81,15 @@ class UserController extends Controller
         return response()->json([
             'message' => "'{$media->title}' berhasil dihapus dari Vibe List {$user->username}",
         ]);
+    }
+
+    /// [MODUL 5 - PROTECTED] token milik baybay tidak boleh mengubah vibe list vibetester -> 403 line 87 - 94
+    private function ensureSelf(User $user): void
+    {
+        if (auth('api')->id() !== $user->id) {
+            throw new HttpResponseException(response()->json([
+                'message' => 'Akses ditolak. Kamu hanya boleh mengubah Vibe List milikmu sendiri.',
+            ], 403));
+        }
     }
 }

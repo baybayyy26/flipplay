@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Media;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 // Data awal = judul-judul yang sama dengan simulasi FlipPlay Modul 3
@@ -20,8 +21,11 @@ class MediaSeeder extends Seeder
             ['title' => 'Toradora!', 'type' => 'light_novel', 'genres' => ['Romance', 'Comedy'], 'release_year' => 2006, 'rating' => 8.0, 'creator' => 'Yuyuko Takemiya', 'total_units' => 10],
         ];
 
+        /// [MODUL 5 - CREATOR STUDIO] 7 media awal milik creator "baybay" (id 1) line 25 - 29
+        $owner = User::where('username', 'baybay')->value('id');
+
         foreach ($items as $item) {
-            Media::create($item);
+            Media::create($item + ['owner_id' => $owner]);
         }
     }
 }
