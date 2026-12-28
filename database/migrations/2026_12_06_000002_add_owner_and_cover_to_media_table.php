@@ -13,13 +13,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('media', function (Blueprint $table) {
-            /// [MODUL 5 - CREATOR STUDIO] pemilik konten (relasi ke users) line 17 - 20
+            /// [MODUL 5 - CREATOR STUDIO] pemilik konten (relasi ke users), null jika creator dihapus
             $table->foreignId('owner_id')
                 ->nullable()
                 ->after('id')
                 ->constrained('users')->nullOnDelete();
 
-            /// [MODUL 5 - FILE UPLOAD] path file cover, boleh kosong line 23
+            /// [MODUL 5 - FILE UPLOAD] path file cover, boleh kosong
             $table->string('cover_path')->nullable()->after('total_units');
         });
     }

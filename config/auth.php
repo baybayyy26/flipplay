@@ -41,7 +41,7 @@ return [
             'provider' => 'users',
         ],
 
-        /// [MODUL 5 - JWT] guard "api" memakai driver jwt (tymon/jwt-auth) line 45 - 48
+        /// [MODUL 5 - JWT] guard "api" memakai driver jwt (tymon/jwt-auth), dipakai auth('api') dan middleware auth:api
         'api' => [
             'driver' => 'jwt',
             'provider' => 'users',

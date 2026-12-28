@@ -24,17 +24,18 @@ Proyek ini dikembangkan bertahap selama Praktikum Pemrograman Web Universitas Mu
 
 ## Riwayat pengembangan
 
-Setiap tahap modul tersimpan sebagai commit dan tag Git (`modul-2` sampai `modul-6`), sehingga progres dapat dilihat lewat tab **Commits** atau **Tags** di GitHub.
+Setiap tahap modul tersimpan sebagai commit dan tag Git (`modul-1` sampai `modul-6`), sehingga progres dapat dilihat lewat tab **Commits** atau **Tags** di GitHub.
 
 | Tag | Tahap | Isi |
 | --- | --- | --- |
-| `modul-2` | Frontend statis | Landing page dan halaman The Vibe Grid (HTML, Tailwind CSS, JavaScript, data dari API publik) |
+| `modul-1` | Landing page | Landing page FlipPlay dengan HTML semantik dan Tailwind CSS v4 yang responsif |
+| `modul-2` | JavaScript & API publik | Interaksi DOM, event handler, dan halaman The Vibe Grid yang mengambil data dari API publik dengan `fetch` |
 | `modul-3` | PHP OOP | Prototipe backend di terminal: class `Media` dan turunannya, `User`, dan `VibeGrid` |
 | `modul-4` | REST API Laravel | Migrasi ke Laravel 12 + MySQL: CRUD media, relasi `belongsToMany` (Vibe List), validasi Form Request, API Resource |
 | `modul-5` | Autentikasi & otorisasi | JWT (`tymon/jwt-auth`), middleware role, Creator Studio, upload cover, CORS |
 | `modul-6` | Integrasi frontend | Frontend JavaScript (Vite) yang terhubung ke API: login, role UI, upload, loading/error, base URL dari `.env` |
 
-Modul 1 berisi persiapan lingkungan pengembangan sehingga tidak memiliki kode di repository ini.
+Komentar di kode diberi penanda `/// [MODUL X - TOPIK]` untuk menunjukkan konsep modul yang diterapkan pada baris tersebut.
 
 ## Teknologi
 

@@ -6,7 +6,7 @@ use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-// [MODUL 5 - JWT] Validasi POST /api/auth/register
+/// [MODUL 5 - JWT] Validasi POST /api/auth/register
 // Kalau ada aturan yang dilanggar -> otomatis 422 sebelum AuthController jalan.
 
 class RegisterRequest extends FormRequest
@@ -23,7 +23,7 @@ class RegisterRequest extends FormRequest
             'username' => ['required', 'string', 'alpha_dash', 'max:50', 'unique:users,username'],
             'email'    => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8'],
-            /// [MODUL 5 - ROLE] role boleh dipilih saat daftar, hanya "user" atau "creator" line 27
+            /// [MODUL 5 - ROLE] role boleh dipilih saat daftar, hanya "user" atau "creator"
             'role'     => ['sometimes', Rule::in([User::ROLE_USER, User::ROLE_CREATOR])],
         ];
     }

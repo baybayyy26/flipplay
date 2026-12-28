@@ -10,7 +10,7 @@ import { CONFIG_ERROR } from './config.js';
 import { clearSession, getToken, getUser, isCreator, saveUser, setFlash, takeFlash } from './session.js';
 import { el, setButtonLoading, showAlert } from './ui.js';
 
-/// [MODUL 6 - JWT] cek token ke GET /api/me saat halaman dibuka (token masih berlaku? role terbaru?) line 14 - 30
+/// [MODUL 6 - JWT] cek token ke GET /api/me saat halaman dibuka (token masih berlaku? role terbaru?)
 export async function refreshUser() {
   if (!getToken()) return null;
   try {
@@ -29,7 +29,7 @@ export async function refreshUser() {
   }
 }
 
-/// [MODUL 6 - ROLE] menu Creator Studio HANYA dibuat untuk role creator line 33 - 67
+/// [MODUL 6 - ROLE] menu Creator Studio HANYA dibuat untuk role creator
 export function renderNav(activePage) {
   const nav = document.getElementById('nav');
   nav.replaceChildren();
@@ -66,7 +66,7 @@ export function renderNav(activePage) {
   nav.append(logoutBtn);
 }
 
-/// [MODUL 6 - JWT] logout: panggil POST /api/auth/logout (token di-blacklist server) LALU hapus token lokal line 70 - 84
+/// [MODUL 6 - JWT] logout: panggil POST /api/auth/logout (token di-blacklist server) LALU hapus token lokal
 export async function logout(button) {
   setButtonLoading(button, true, 'Keluar...');
   let message = 'Berhasil logout. Token lama sudah tidak berlaku.';
@@ -78,7 +78,7 @@ export async function logout(button) {
   } catch {
     message = 'Server tidak bisa dihubungi, token lokal tetap dihapus.';
   }
-  clearSession(); // modul 2.3: hapus token di sisi klien SETELAH memanggil endpoint logout
+  clearSession(); // hapus token di sisi klien SETELAH memanggil endpoint logout
   setFlash('success', message);
   window.location.href = '/index.html';
 }

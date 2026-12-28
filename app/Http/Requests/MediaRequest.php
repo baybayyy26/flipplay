@@ -5,8 +5,8 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-// [RUBRIK - FORM REQUEST VALIDATION & 422]
-// Dipakai untuk POST /api/media (tambah) dan PATCH /api/media/{media} (ubah).
+/// [MODUL 4 - FORM REQUEST] Validasi data media (gagal -> 422)
+// Dipakai ulang oleh StudioMediaRequest untuk tambah (POST) dan ubah (PATCH) konten di Creator Studio.
 // Kalau ada aturan yang dilanggar, Laravel otomatis membalas 422 + pesan di bawah,
 // sebelum kode Controller sempat dijalankan.
 
@@ -20,8 +20,8 @@ class MediaRequest extends FormRequest
     public function rules(): array
     {
         // POST = semua kolom wajib (required)
-        // PATCH = hanya kolom yang dikirim yang dicek (sometimes) - modul Figure 3.10
-        $isPatch = $this->isMethod('PATCH'); /// C_L2
+        // PATCH = hanya kolom yang dikirim yang dicek (sometimes)
+        $isPatch = $this->isMethod('PATCH');
         $wajib   = $isPatch ? 'sometimes' : 'required';
 
         return [

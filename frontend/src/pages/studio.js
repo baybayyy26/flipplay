@@ -31,7 +31,7 @@ const list = document.getElementById('studio-list');
 
 let editingId = null;
 
-/// [MODUL 6 - ROLE] tamu & role user TIDAK diberi tampilan Creator Studio line 35 - 63
+/// [MODUL 6 - ROLE] tamu & role user TIDAK diberi tampilan Creator Studio
 async function checkAccess() {
   const user = getUser();
   if (user && isCreator()) {
@@ -62,7 +62,7 @@ async function checkAccess() {
   return false;
 }
 
-/// [MODUL 6 - LOADING] daftar konten milik creator: GET /api/studio/media (dengan token) line 66 - 89
+/// [MODUL 6 - LOADING] daftar konten milik creator: GET /api/studio/media (dengan token)
 async function loadMyContent() {
   showStatus(listStatus, 'loading', 'Memuat konten milikmu...');
   list.replaceChildren();
@@ -130,7 +130,7 @@ function studioItem(media) {
   return item;
 }
 
-/// [MODUL 6 - FILE UPLOAD] data form + file cover dikirim dengan FormData (multipart/form-data) line 134 - 156
+/// [MODUL 6 - FILE UPLOAD] data form + file cover dikirim dengan FormData (multipart/form-data)
 function buildFormData() {
   const data = new FormData();
   const text = (name) => form.elements[name].value.trim();
@@ -149,13 +149,13 @@ function buildFormData() {
   const file = coverInput.files[0];
   if (file) data.append('cover', file); // file asli dari komputer user
 
-  // Edit: PHP tidak membaca file dari request PATCH, jadi kirim POST + _method=PATCH (modul 3.2)
+  // Edit: PHP tidak membaca file dari request PATCH, jadi kirim POST + _method=PATCH
   if (editingId) data.append('_method', 'PATCH');
 
   return data;
 }
 
-/// [MODUL 6 - FILE UPLOAD] kirim form: 201 (baru) / 200 (edit) / 422 error per field line 159 - 202
+/// [MODUL 6 - FILE UPLOAD] kirim form: 201 (baru) / 200 (edit) / 422 error per field
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   clearFieldErrors(form);
@@ -231,7 +231,7 @@ function resetForm(clearAlert = true) {
   if (clearAlert) formAlert.hidden = true;
 }
 
-/// [MODUL 6 - LOADING] hapus konten: klik pertama minta konfirmasi, klik kedua baru DELETE line 235 - 260
+/// [MODUL 6 - LOADING] hapus konten: klik pertama minta konfirmasi, klik kedua baru DELETE
 async function deleteMedia(media, button) {
   if (button.dataset.confirm !== 'yes') {
     button.dataset.confirm = 'yes';

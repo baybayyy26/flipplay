@@ -13,7 +13,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            /// [MODUL 5 - ROLE] kolom role, default "user" line 17
+            /// [MODUL 5 - ROLE] kolom role, default "user"
             $table->enum('role', ['user', 'creator'])->default('user')->after('email');
         });
     }

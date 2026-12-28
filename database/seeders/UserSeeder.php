@@ -16,7 +16,7 @@ class UserSeeder extends Seeder
             'username' => 'baybay',
             'email'    => 'baybay@flipplay.test',
             'password' => 'password',   // otomatis di-hash (cast 'hashed' di Model User)
-            'role'     => User::ROLE_CREATOR, /// [MODUL 5 - ROLE] baybay = creator (boleh masuk Creator Studio) line 19
+            'role'     => User::ROLE_CREATOR, /// [MODUL 5 - ROLE] baybay = creator (boleh masuk Creator Studio)
         ]);
 
         User::create([
@@ -24,7 +24,7 @@ class UserSeeder extends Seeder
             'username' => 'vibetester',
             'email'    => 'tester@flipplay.test',
             'password' => 'password',
-            'role'     => User::ROLE_USER,    /// [MODUL 5 - ROLE] vibetester = user biasa line 27
+            'role'     => User::ROLE_USER,    /// [MODUL 5 - ROLE] vibetester = user biasa
         ]);
 
         User::create([
@@ -32,7 +32,7 @@ class UserSeeder extends Seeder
             'username' => 'studiolain',
             'email'    => 'studio@flipplay.test',
             'password' => 'password',
-            'role'     => User::ROLE_CREATOR, /// [MODUL 5 - ROLE] creator ke-2, untuk tes "konten milik creator lain" (403) line 35
+            'role'     => User::ROLE_CREATOR, /// [MODUL 5 - ROLE] creator ke-2, untuk tes "konten milik creator lain" (403)
         ]);
     }
 }

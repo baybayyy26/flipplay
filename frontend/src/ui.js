@@ -1,8 +1,8 @@
 // =====================================================================
-// Fungsi bantu tampilan: loading, pesan, dan error per field
+// [MODUL 6 - LOADING & ERROR] Fungsi bantu tampilan: loading, pesan, dan error per field
 // =====================================================================
 
-/// [MODUL 6 - LOADING] tombol dikunci + teksnya berubah selama request berjalan line 6 - 15
+/// [MODUL 6 - LOADING] tombol dikunci + teksnya berubah selama request berjalan
 export function setButtonLoading(button, isLoading, loadingText) {
   if (isLoading) {
     button.dataset.label = button.textContent;
@@ -57,7 +57,7 @@ export function clearFieldErrors(form) {
   });
 }
 
-/// [MODUL 6 - ERROR] error 422 Laravel -> pesan di bawah input masing-masing line 61 - 74
+/// [MODUL 6 - ERROR] error 422 Laravel -> pesan di bawah input masing-masing
 // errors = { "title": ["Judul media wajib diisi"], "genres.0": [...], "cover": [...] }
 export function showFieldErrors(form, errors = {}) {
   Object.entries(errors).forEach(([key, messages]) => {
@@ -73,7 +73,7 @@ export function showFieldErrors(form, errors = {}) {
   form.querySelector('.is-invalid')?.focus();
 }
 
-// Membuat elemen dengan teks aman (textContent, bukan innerHTML)
+/// [MODUL 2 - DOM] membuat elemen dengan teks aman (textContent, bukan innerHTML -> aman dari XSS)
 export function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;

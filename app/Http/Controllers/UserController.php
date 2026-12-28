@@ -9,8 +9,8 @@ use App\Models\Media;
 use App\Models\User;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Exceptions\HttpResponseException;
-
-
+/// [MODUL 4 - RELASI] Data user dan Vibe List (relasi many-to-many users <-> media)
+/// Lanjutan class User + $vibeList di Modul 3, sekarang tersimpan di tabel pivot media_user
 
 class UserController extends Controller
 {
@@ -22,10 +22,10 @@ class UserController extends Controller
         return UserResource::collection($users);
     }
 
-    
+    // GET /api/users/{user} -> profil user beserta isi Vibe List-nya
     public function show(User $user)
     {
-        return new UserResource($user->load('media')->loadCount('media')); /// B_L3
+        return new UserResource($user->load('media')->loadCount('media')); // eager loading relasi media
     }
 
     // GET /api/users/{user}/vibe-list -> isi vibe list saja
@@ -33,11 +33,11 @@ class UserController extends Controller
     {
         return MediaResource::collection($user->media()->orderByPivot('created_at')->get());
     }
+    /// [MODUL 4 - RELASI] POST /api/users/{user}/vibe-list -> 201 / 409 (sudah ada) / 422 (validasi)
 
-
-    public function addToVibeList(AddToVibeListRequest $request, User $user) ///  E_L2 40-67
+    public function addToVibeList(AddToVibeListRequest $request, User $user)
     {
-        $this->ensureSelf($user); /// [MODUL 5 - PROTECTED] hanya boleh mengubah vibe list sendiri line 40
+        $this->ensureSelf($user); /// [MODUL 5 - PROTECTED] hanya boleh mengubah Vibe List sendiri
 
         if ($user->media()->where('media_id', $request->media_id)->exists()) {
             return response()->json([
@@ -46,14 +46,14 @@ class UserController extends Controller
         }
 
         try {
-            $user->media()->attach($request->media_id); /// E_L2 
+            $user->media()->attach($request->media_id); // attach = tambah baris baru di tabel pivot media_user
         } catch (UniqueConstraintViolationException $e) {
-
+            // pengaman jika dua request datang bersamaan: unique(user_id, media_id) di database -> 409
             return response()->json([
                 'message' => 'Media sudah ada di Vibe List',
             ], 409);
         }
-
+        // ambil ulang media lewat relasi supaya data pivot (added_to_vibe_list_at) ikut terbawa
 
         $media = $user->media()->find($request->media_id);
 
@@ -63,13 +63,13 @@ class UserController extends Controller
         ], 201);
     }
 
+    /// [MODUL 4 - RELASI] DELETE /api/users/{user}/vibe-list/{media} -> 200 / 404 (tidak ada di Vibe List)
 
-
-    public function removeFromVibeList(User $user, Media $media) /// E_L3 71-86
+    public function removeFromVibeList(User $user, Media $media)
     {
-        $this->ensureSelf($user); /// [MODUL 5 - PROTECTED] hanya boleh mengubah vibe list sendiri line 70
+        $this->ensureSelf($user); /// [MODUL 5 - PROTECTED] hanya boleh mengubah Vibe List sendiri
 
-        $removed = $user->media()->detach($media->id); /// E_L3
+        $removed = $user->media()->detach($media->id); // detach = hapus baris di tabel pivot, hasilnya jumlah baris terhapus
 
 
         if ($removed === 0) {
@@ -83,7 +83,7 @@ class UserController extends Controller
         ]);
     }
 
-    /// [MODUL 5 - PROTECTED] token milik baybay tidak boleh mengubah vibe list vibetester -> 403 line 87 - 94
+    /// [MODUL 5 - PROTECTED] token milik baybay tidak boleh mengubah Vibe List vibetester -> 403
     private function ensureSelf(User $user): void
     {
         if (auth('api')->id() !== $user->id) {

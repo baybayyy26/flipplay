@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Facades\Storage;
 
-// Model Media = class Media dari Modul 3, tapi sekarang terhubung ke table "media".
+/// [MODUL 4 - MODEL] Media = lanjutan class Media di Modul 3, sekarang terhubung ke tabel "media"
 class Media extends Model
 {
     // Laravel menebak nama table dari nama Model. Ditulis jelas supaya pasti "media".
@@ -24,8 +24,8 @@ class Media extends Model
         'rating',
         'creator',
         'total_units',
-        'owner_id',   /// [MODUL 5 - CREATOR STUDIO] diisi otomatis dari user yang login line 27
-        'cover_path', /// [MODUL 5 - FILE UPLOAD] path file cover line 28
+        'owner_id',   /// [MODUL 5 - CREATOR STUDIO] diisi otomatis dari user yang login
+        'cover_path', /// [MODUL 5 - FILE UPLOAD] lokasi file cover di storage
     ];
 
     // Casting: genres (JSON di database) otomatis jadi array PHP, rating jadi float
@@ -38,25 +38,25 @@ class Media extends Model
             'total_units'  => 'integer',
         ];
     }
-
-    public function users(): BelongsToMany /// B_L2
+    /// [MODUL 4 - RELASI] many-to-many: user yang menyimpan media ini di Vibe List
+    public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class)->withTimestamps();
     }
 
-    /// [MODUL 5 - CREATOR STUDIO] creator pemilik konten ini (kebalikan dari User::ownedMedia) line 48 - 51
+    /// [MODUL 5 - CREATOR STUDIO] creator pemilik konten ini (kebalikan dari User::ownedMedia)
     public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'owner_id');
     }
 
-    /// [MODUL 5 - CREATOR STUDIO] apakah media ini milik user tertentu line 54 - 57
+    /// [MODUL 5 - CREATOR STUDIO] apakah media ini milik user tertentu (dipakai ensureOwner)
     public function isOwnedBy(User $user): bool
     {
         return $this->owner_id === $user->id;
     }
 
-    // ---------- ACCESSOR & MUTATOR (modul 2.4) ----------
+    /// [MODUL 4 - ACCESSOR & MUTATOR] ----------
 
     // Mutator: judul dirapikan SEBELUM disimpan ("  Haikyuu!!  " -> "Haikyuu!!")
     protected function title(): Attribute
@@ -66,7 +66,7 @@ class Media extends Model
         );
     }
 
-    // Accessor: kategori dihitung SAAT dibaca (seperti getCategory() di Modul 3)
+    // Accessor: kategori dihitung SAAT dibaca (seperti getCategory() di class Media Modul 3)
     protected function category(): Attribute
     {
         return Attribute::make(
@@ -87,7 +87,7 @@ class Media extends Model
         );
     }
 
-    /// [MODUL 5 - FILE UPLOAD] URL publik cover: "covers/abc.jpg" -> "http://127.0.0.1:8000/storage/covers/abc.jpg" line 91 - 96
+    /// [MODUL 5 - FILE UPLOAD] URL publik cover: "covers/abc.jpg" -> "http://127.0.0.1:8000/storage/covers/abc.jpg"
     protected function coverUrl(): Attribute
     {
         return Attribute::make(
@@ -95,9 +95,9 @@ class Media extends Model
         );
     }
 
-    // ---------- QUERY SCOPE (modul 2.4) ----------
+    /// [MODUL 4 - QUERY SCOPE] ----------
 
-    // Media::search('man') -> cari judul yang mengandung "man" (Unified Search di Modul 3)
+    // Media::search('man') -> cari judul yang mengandung "man" (searchByTitle di VibeGrid Modul 3)
     public function scopeSearch(Builder $query, ?string $keyword): void
     {
         if (filled($keyword)) {

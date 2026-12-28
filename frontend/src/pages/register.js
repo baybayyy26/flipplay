@@ -12,7 +12,7 @@ const form = document.getElementById('register-form');
 const submitBtn = document.getElementById('register-btn');
 const alertBox = document.getElementById('form-alert');
 
-/// [MODUL 6 - ERROR] register: 201 sukses, 422 tampil per field (email/username sudah dipakai, password < 8) line 16 - 62
+/// [MODUL 6 - ERROR] register: 201 sukses, 422 tampil per field (email/username sudah dipakai, password < 8)
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   clearFieldErrors(form);

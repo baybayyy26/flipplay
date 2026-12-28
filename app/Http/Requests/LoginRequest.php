@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-// [MODUL 5 - JWT] Validasi POST /api/auth/login (cek isian dulu, cocok/tidaknya dicek di AuthController)
+/// [MODUL 5 - JWT] Validasi POST /api/auth/login (cek isian dulu, cocok/tidaknya dicek di AuthController)
 
 class LoginRequest extends FormRequest
 {

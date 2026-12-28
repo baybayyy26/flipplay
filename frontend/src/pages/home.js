@@ -1,5 +1,5 @@
 // =====================================================================
-// Halaman utama: katalog FlipPlay (public) + My Vibe List (protected)
+// Halaman utama: katalog FlipPlay (public) + My Vibe List (protected) -> index.html
 // =====================================================================
 import '../style.css';
 import { apiRequest, errorMessage, NetworkError } from '../api.js';
@@ -18,7 +18,7 @@ const vibeStatus = document.getElementById('vibe-status');
 
 let activeType = '';
 
-/// [MODUL 6 - LOADING] GET /api/media?sort=latest dengan loading, error, dan kosong line 22 - 49
+/// [MODUL 6 - LOADING] GET /api/media?sort=latest dengan loading, error, dan kosong
 async function loadCatalog() {
   showStatus(catalogStatus, 'loading', 'Memuat katalog FlipPlay...');
   grid.replaceChildren();
@@ -48,7 +48,7 @@ async function loadCatalog() {
   }
 }
 
-/// [MODUL 6 - FILE UPLOAD] cover ditampilkan dari cover_url yang dikirim API (bukan path buatan sendiri) line 52 - 85
+/// [MODUL 6 - FILE UPLOAD] cover ditampilkan dari cover_url yang dikirim API (bukan path buatan sendiri)
 function mediaCard(media) {
   const card = el('article', 'media-card');
 
@@ -66,7 +66,7 @@ function mediaCard(media) {
   card.append(cover);
 
   const body = el('div', 'media-body');
-  body.append(el('h3', 'media-title', media.title)); // textContent -> aman dari XSS
+  body.append(el('h3', 'media-title', media.title)); /// [MODUL 2 - DOM] textContent -> aman dari XSS
   const meta = [media.release_year, media.creator].filter(Boolean).join(' · ');
   body.append(el('p', 'media-meta', meta));
 
@@ -84,7 +84,7 @@ function mediaCard(media) {
   return card;
 }
 
-/// [MODUL 6 - JWT] aksi protected: POST /api/users/{id}/vibe-list (token otomatis ditempel di api.js) line 88 - 119
+/// [MODUL 6 - JWT] aksi protected: POST /api/users/{id}/vibe-list (token otomatis ditempel di api.js)
 async function addToVibeList(media, button) {
   const user = getUser();
   if (!user) {

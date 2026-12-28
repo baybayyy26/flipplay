@@ -17,8 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        /// [MODUL 5 - MIDDLEWARE] daftarkan RoleMiddleware dengan nama alias "role" line 21 - 23
-        $middleware->alias([ /// D2
+        /// [MODUL 5 - MIDDLEWARE] daftarkan RoleMiddleware dengan nama alias "role" (dipakai sebagai role:creator)
+        $middleware->alias([
             'role' => RoleMiddleware::class,
         ]);
 
@@ -26,13 +26,13 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo(fn (Request $request) => $request->is('api/*') ? null : '/');
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        // [ERROR HANDLING - modul 4.6]
+        /// [MODUL 4 - ERROR HANDLING]
         // Semua error di /api/* selalu dibalas JSON (walau lupa header Accept di Postman)
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request, Throwable $e) => $request->is('api/*') || $request->expectsJson()
         );
 
-        /// [MODUL 5 - MIDDLEWARE] tanpa token / token salah / token sudah logout -> 401 JSON line 36 - 42
+        /// [MODUL 5 - MIDDLEWARE] tanpa token / token salah / token sudah logout -> 401 JSON
         $exceptions->render(function (AuthenticationException $e, Request $request) {
             if ($request->is('api/*')) {
                 return response()->json([
@@ -41,7 +41,7 @@ return Application::configure(basePath: dirname(__DIR__))
             }
         });
 
-        // 404 dengan pesan yang jelas, misalnya "Media dengan id 99 tidak ditemukan"
+        /// [MODUL 4 - ERROR HANDLING] 404 dengan pesan yang jelas, misalnya "Media dengan id 99 tidak ditemukan"
         $exceptions->render(function (NotFoundHttpException $e, Request $request) {
             if (! $request->is('api/*')) {
                 return null;

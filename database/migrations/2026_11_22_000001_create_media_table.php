@@ -4,8 +4,8 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-// [RUBRIK - ELOQUENT RELATIONSHIPS: MIGRATION]
-// Table "media" = rak katalog FlipPlay (The Vibe Grid di Modul 3).
+/// [MODUL 4 - MIGRATION]
+// Tabel "media" = rak katalog FlipPlay (The Vibe Grid di Modul 3).
 // Di Modul 3 setiap jenis punya class sendiri (Anime, Drama, Manga, LightNovel);
 // di database cukup SATU table dengan kolom "type" sebagai pembeda.
 

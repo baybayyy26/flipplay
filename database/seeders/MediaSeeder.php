@@ -21,7 +21,7 @@ class MediaSeeder extends Seeder
             ['title' => 'Toradora!', 'type' => 'light_novel', 'genres' => ['Romance', 'Comedy'], 'release_year' => 2006, 'rating' => 8.0, 'creator' => 'Yuyuko Takemiya', 'total_units' => 10],
         ];
 
-        /// [MODUL 5 - CREATOR STUDIO] 7 media awal milik creator "baybay" (id 1) line 25 - 29
+        /// [MODUL 5 - CREATOR STUDIO] 7 media awal milik creator "baybay" (id 1)
         $owner = User::where('username', 'baybay')->value('id');
 
         foreach ($items as $item) {

@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-// [RUBRIK - FORM REQUEST VALIDATION & 422]
+/// [MODUL 4 - FORM REQUEST] Validasi POST /api/users/{user}/vibe-list (gagal -> 422)
 // Dipakai untuk custom action POST /api/users/{user}/vibe-list.
 // media_id wajib diisi dan harus benar-benar ada di table media.
 

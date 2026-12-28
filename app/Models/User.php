@@ -10,22 +10,22 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 
-
+/// [MODUL 4 - MODEL] User = lanjutan class User Modul 3. [MODUL 5 - JWT] JWTSubject: model ini bisa dibuatkan token
 class User extends Authenticatable implements JWTSubject
 {
-    
+    // HasFactory untuk factory/seeder, Notifiable bawaan Laravel
     use HasFactory, Notifiable;
 
-   
-    public const ROLE_USER    = 'user'; /// C1
+    /// [MODUL 5 - ROLE] dua role yang dipakai di seluruh aplikasi
+    public const ROLE_USER    = 'user';
     public const ROLE_CREATOR = 'creator';
-
+    // kolom yang boleh diisi lewat User::create([...]) (mass assignment)
     protected $fillable = [
         'name',
         'username',
         'email',
         'password',
-        'role', /// [MODUL 5 - ROLE] role boleh diisi lewat create() line 29
+        'role', /// [MODUL 5 - ROLE] role boleh diisi lewat create()
     ];
 
     // Kolom rahasia tidak pernah ikut tampil di JSON
@@ -41,34 +41,34 @@ class User extends Authenticatable implements JWTSubject
             'password' => 'hashed',
         ];
     }
+    /// [MODUL 4 - RELASI] many-to-many: Vibe List user, lewat tabel pivot media_user
 
-
-    public function media(): BelongsToMany ///B_L2
+    public function media(): BelongsToMany
     {
         return $this->belongsToMany(Media::class)->withTimestamps();
     }
 
-    /// [MODUL 5 - CREATOR STUDIO] konten yang DIBUAT creator ini (one-to-many lewat owner_id) line 53 - 56
+    /// [MODUL 5 - CREATOR STUDIO] konten yang DIBUAT creator ini (one-to-many lewat owner_id)
     public function ownedMedia(): HasMany
     {
         return $this->hasMany(Media::class, 'owner_id');
     }
 
-    
-    public function hasRole(string ...$roles): bool /// C2 
+    /// [MODUL 5 - ROLE] dipakai RoleMiddleware: $user->hasRole("creator")
+    public function hasRole(string ...$roles): bool
     {
         return in_array($this->role, $roles, true);
     }
 
-  
+    /// [MODUL 5 - JWT] dua method wajib dari JWTSubject
 
-    
+    // id user disimpan sebagai "sub" (subject) di payload token
     public function getJWTIdentifier()
     {
         return $this->getKey();
     }
 
-    /// [MODUL 5 - JWT] data tambahan di dalam token: role & username line 73 - 79
+    /// [MODUL 5 - JWT] data tambahan di dalam payload token: role & username
     public function getJWTCustomClaims()
     {
         return [

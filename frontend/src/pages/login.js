@@ -1,5 +1,5 @@
 // =====================================================================
-// Halaman login: POST /api/auth/login -> simpan token (modul 2.1)
+// Halaman login: POST /api/auth/login -> simpan token -> login.html
 // =====================================================================
 import '../style.css';
 import { apiRequest, errorMessage } from '../api.js';
@@ -12,7 +12,7 @@ const form = document.getElementById('login-form');
 const submitBtn = document.getElementById('login-btn');
 const alertBox = document.getElementById('form-alert');
 
-/// [MODUL 6 - JWT] login berhasil -> token & user disimpan, lalu menu menyesuaikan role line 16 - 48
+/// [MODUL 6 - JWT] login berhasil -> token & user disimpan, lalu menu menyesuaikan role
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   clearFieldErrors(form);

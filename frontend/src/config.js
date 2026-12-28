@@ -6,7 +6,7 @@
 // Semua file lain hanya meng-import API_BASE_URL dari sini, tidak menulis alamat sendiri.
 // Kalau API di-deploy, cukup ganti nilai di .env (tanpa menyentuh kode JavaScript).
 
-/// [MODUL 6 - BASE URL] satu-satunya sumber alamat API line 10
+/// [MODUL 6 - BASE URL] satu-satunya sumber alamat API
 export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
 
 // Dipakai halaman untuk menampilkan pesan jelas kalau .env lupa dibuat

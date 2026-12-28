@@ -5,29 +5,29 @@ namespace App\Http\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-// [RUBRIK - API RESOURCES]
-// "Cetakan" JSON untuk Media, supaya semua endpoint membalas dengan format yang sama.
+/// [MODUL 4 - API RESOURCE]
+/// "Cetakan" JSON untuk Media, supaya semua endpoint membalas dengan format yang sama.
 
 class MediaResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
-        return [ /// D_L1
+        return [
             'id'           => $this->id,
             'title'        => $this->title,
             'type'         => $this->type,
-            'category'     => $this->category,      
-            'genres'       => $this->genres,        
+            'category'     => $this->category,      // accessor di Model Media (Tontonan / Bacaan)
+            'genres'       => $this->genres,        // JSON di database, otomatis menjadi array (casts)
             'release_year' => $this->release_year,
             'rating'       => $this->rating,
             'creator'      => $this->creator,
             'total_units'  => $this->total_units,
-            'unit_label'   => $this->unit_label,    
+            'unit_label'   => $this->unit_label,    // accessor: episode / chapter / volume
 
-            /// [MODUL 5 - FILE UPLOAD] link gambar yang bisa langsung dibuka di browser line 28
+            /// [MODUL 5 - FILE UPLOAD] link gambar yang bisa langsung dibuka di browser (dipakai <img> di frontend)
             'cover_url'    => $this->cover_url,
 
-            /// [MODUL 5 - CREATOR STUDIO] creator pemilik konten (muncul kalau relasi owner dimuat) line 31 - 34
+            /// [MODUL 5 - CREATOR STUDIO] creator pemilik konten (muncul jika relasi owner dimuat)
             'owner'        => $this->whenLoaded('owner', fn () => $this->owner ? [
                 'id'       => $this->owner->id,
                 'username' => $this->owner->username,

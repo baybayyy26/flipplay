@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests;
 
-// [MODUL 5 - CREATOR STUDIO & FILE UPLOAD]
+/// [MODUL 5 - CREATOR STUDIO & FILE UPLOAD]
 // Dipakai Creator Studio untuk tambah (POST) dan ubah (PATCH) konten.
 // Aturan judul, type, genres, dll. DIWARISI dari MediaRequest (Modul 4),
 // lalu ditambah aturan untuk file "cover".
@@ -12,7 +12,7 @@ class StudioMediaRequest extends MediaRequest
     public function rules(): array
     {
         return array_merge(parent::rules(), [
-            /// [MODUL 5 - FILE UPLOAD] validasi jenis & ukuran file: harus gambar jpg/jpeg/png/webp, maks 2 MB line 16
+            /// [MODUL 5 - FILE UPLOAD] validasi jenis & ukuran file: harus gambar jpg/jpeg/png/webp, maks 2 MB
             'cover' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
     }
