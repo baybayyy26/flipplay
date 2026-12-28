@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Membuat website responsive di HP, tablet, dan laptop -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FlipPlay - Digital Entertainment</title>
+
+    <!-- Menghubungkan HTML dengan CSS hasil Tailwind -->
+    <link href="./output.css" rel="stylesheet">
+</head>
+
+<body class="bg-slate-950 text-white">
+
+    <!-- ==================== NAVBAR ==================== -->
+<header>
+    
+    <nav class="bg-slate-950 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+
+        <!-- Tombol dan menu di sebelah kiri -->
+        
+            <div style="position: relative;">
+
+                <button
+                    id="menu-toggle"
+                    type="button"
+                    class="rounded-lg border border-slate-700 px-3 py-2 text-white"
+                    aria-controls="nav-menu"
+                    aria-expanded="false">
+                    ☰
+                </button>
+
+                    <ul
+                        id="nav-menu"
+                        style="
+                        position: absolute;
+                        top: calc(100% + 8px);
+                        left: 0;
+                        z-index: 9999;
+                        list-style: none;
+                        margin: 0;
+                        width: 160px;
+                        box-sizing: border-box;
+                        background: #0f172a;
+                        border: none;
+                        border-radius: 12px;
+                        padding: 16px;
+                        opacity: 0;
+                        visibility: hidden;
+                        transform: translateY(-6px);
+                        pointer-events: none;
+                        transition: opacity 0.25s ease,
+                        transform 0.25s ease,
+                        visibility 0.25s ease;
+                        ">
+
+                    <li style="margin-bottom: 12px;">
+                        <a href="#home" style="color:white; text-decoration:none;">Home</a>
+                    </li>
+                    <li style="margin-bottom: 12px;">
+                        <a href="#features" style="color:white; text-decoration:none;">Features</a>
+                    </li>
+                    <li style="margin-bottom: 12px;">
+                        <a href="#about" style="color:white; text-decoration:none;">About</a>
+                    </li>
+                    <li>
+                        <a href="#contact" style="color:white; text-decoration:none;">Contact</a>
+                    </li>
+                    
+                    <li>
+                        <a href="./api.html"
+                            class="text-white hover:text-purple-400 transition-colors">
+                            API
+                        </a>
+                    </li>
+
+                    </ul>
+
+            </div>
+
+        <!-- Logo di sebelah kanan -->
+        <a href="#home" class="text-2xl font-bold text-purple-500">
+            FlipPlay
+        </a>
+
+        </div>
+    </nav>
+ 
+</header>
+
+
+    <!-- ==================== MAIN ==================== -->
+    <main>
+
+        <!-- ==================== HERO ==================== -->
+        <section id="home"
+                 class="min-h-[90vh] flex items-center">
+
+            <div class="max-w-7xl mx-auto px-6 py-20 w-full">
+
+                <div class="grid md:grid-cols-2 gap-12
+                            items-center">
+
+                    <!-- Teks Hero -->
+                    <div>
+
+                        <p class="text-purple-400 font-semibold mb-4">
+                            WELCOME TO FLIPPLAY
+                        </p>
+
+                        <h1 class="text-5xl md:text-6xl
+                                   font-bold leading-tight mb-6">
+
+                            Entertainment
+                            <span class="text-purple-500">
+                                Without Limits
+                            </span>
+
+                        </h1>
+
+                        <p class="text-slate-400 text-lg
+                                  leading-relaxed mb-8 max-w-xl">
+
+                            Nikmati anime, drama, manga,
+                            dan light novel dalam satu
+                            platform hiburan digital.
+
+                        </p>
+
+                        <a href="#features"
+                           class="inline-block bg-purple-600
+                                  hover:bg-purple-700
+                                  px-6 py-3 rounded-lg
+                                  font-semibold transition">
+
+                            Mulai Menjelajah
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- Visual Hero -->
+                    <div class="flex justify-center">
+
+                        <div class="w-72 h-72 md:w-96 md:h-96
+                                    bg-purple-600/10
+                                    border border-purple-500/30
+                                    rounded-3xl
+                                    flex flex-col
+                                    items-center
+                                    justify-center">
+
+                            <div class="text-7xl mb-6">
+                                🎬
+                            </div>
+
+                            <h2 class="text-3xl font-bold">
+                                FlipPlay
+                            </h2>
+
+                            <p class="text-slate-400 mt-3">
+                                Digital Entertainment
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+            <!-- ==================== FEATURES ==================== -->
+    <section id="features"
+             class="bg-slate-900">
+
+        <div class="max-w-7xl mx-auto px-6 py-20">
+
+            <!-- Judul -->
+            <div class="text-center mb-12">
+
+                <p class="text-purple-400 font-semibold mb-3">
+                    OUR FEATURES
+                </p>
+
+                <h2 class="text-3xl md:text-4xl font-bold">
+                    Semua Hiburan Dalam Satu Platform
+                </h2>
+
+                <p class="text-slate-400 mt-4 max-w-2xl mx-auto">
+                    FlipPlay menghadirkan berbagai jenis hiburan
+                    digital untuk menemani waktu luang.
+                </p>
+
+            </div>
+
+
+            <!-- Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2
+                        lg:grid-cols-3 gap-6">
+
+                <!-- Card Anime -->
+                <article class="bg-slate-800 p-8 rounded-2xl
+                                hover:-translate-y-2 transition">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=900&q=80"
+                        alt="Ilustrasi anime"
+                        loading="lazy"
+                        class="w-full h-48 object-cover rounded-xl mb-5"
+                    >
+
+                    <h3 class="text-2xl font-bold mb-3">
+                        Anime
+                    </h3>
+
+                    <p class="text-slate-400 leading-relaxed">
+                        Nikmati berbagai anime favorit
+                        dengan pengalaman menonton yang nyaman.
+                    </p>
+
+                </article>
+
+
+                <!-- Card Drama -->
+                <article class="bg-slate-800 p-8 rounded-2xl
+                                hover:-translate-y-2 transition">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1561722798-9a732d141027?auto=format&fit=crop&w=900&q=80"
+                        alt="Suasana bioskop untuk menikmati drama dan film"
+                        loading="lazy"
+                        class="w-full h-48 object-cover rounded-xl mb-5"
+                    >
+
+                    <h3 class="text-2xl font-bold mb-3">
+                        Drama
+                    </h3>
+
+                    <p class="text-slate-400 leading-relaxed">
+                        Temukan berbagai drama menarik
+                        dari berbagai genre dan cerita.
+                    </p>
+
+                </article>
+
+
+                <!-- Card Manga -->
+                <article class="bg-slate-800 p-8 rounded-2xl
+                                hover:-translate-y-2 transition">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1763732397715-ed72258ccb49?auto=format&fit=crop&w=900&q=80"
+                        alt="Buku manga dengan ilustrasi berwarna"
+                        loading="lazy"
+                        class="w-full h-48 object-cover rounded-xl mb-5"
+                    >
+
+                    <h3 class="text-2xl font-bold mb-3">
+                        Manga &amp; Light Novel
+                    </h3>
+
+                    <p class="text-slate-400 leading-relaxed">
+                        Baca manga dan light novel favorit
+                        kapan saja dan di mana saja.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+        <!-- ==================== ABOUT ==================== -->
+        <section id="about">
+
+            <div class="max-w-7xl mx-auto px-6 py-20">
+
+                <div class="grid md:grid-cols-2 gap-12
+                            items-center">
+
+                    <!-- Informasi -->
+                    <div>
+
+                        <p class="text-purple-400 font-semibold mb-3">
+                            ABOUT FLIPPLAY
+                        </p>
+
+                        <h2 class="text-3xl md:text-4xl
+                                   font-bold mb-6">
+
+                            Satu Platform,
+                            Banyak Hiburan
+
+                        </h2>
+
+                        <p class="text-slate-300
+                                  leading-relaxed mb-5">
+
+                            FlipPlay merupakan platform hiburan
+                            digital yang mengintegrasikan layanan
+                            streaming dan digital reading ke dalam
+                            satu platform.
+
+                        </p>
+
+                        <p class="text-slate-400
+                                  leading-relaxed">
+
+                            Pengguna dapat menikmati anime, drama,
+                            manga, dan light novel dalam satu
+                            pengalaman yang mudah digunakan.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- Statistik -->
+                    <div class="grid grid-cols-2 gap-5">
+
+                        <div class="bg-slate-900 p-6
+                                    rounded-2xl text-center">
+
+                            <h3 class="text-3xl font-bold
+                                       text-purple-400">
+                                4+
+                            </h3>
+
+                            <p class="text-slate-400 mt-2">
+                                Entertainment
+                            </p>
+
+                        </div>
+
+
+                        <div class="bg-slate-900 p-6
+                                    rounded-2xl text-center">
+
+                            <h3 class="text-3xl font-bold
+                                       text-purple-400">
+                                24/7
+                            </h3>
+
+                            <p class="text-slate-400 mt-2">
+                                Access
+                            </p>
+
+                        </div>
+
+
+                        <div class="bg-slate-900 p-6
+                                    rounded-2xl text-center">
+
+                            <h3 class="text-3xl font-bold
+                                       text-purple-400">
+                                1
+                            </h3>
+
+                            <p class="text-slate-400 mt-2">
+                                Platform
+                            </p>
+
+                        </div>
+
+
+                        <div class="bg-slate-900 p-6
+                                    rounded-2xl text-center">
+
+                            <h3 class="text-3xl font-bold
+                                       text-purple-400">
+                                ∞
+                            </h3>
+
+                            <p class="text-slate-400 mt-2">
+                                Entertainment
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================== CONTACT ==================== -->
+        <section id="contact"
+                 class="bg-slate-900">
+
+            <div class="max-w-3xl mx-auto px-6 py-20">
+
+                <!-- Judul -->
+                <div class="text-center mb-10">
+
+                    <p class="text-purple-400 font-semibold mb-3">
+                        CONTACT US
+                    </p>
+
+                    <h2 class="text-3xl md:text-4xl font-bold">
+                        Hubungi Kami
+                    </h2>
+
+                    <p class="text-slate-400 mt-4">
+                        Punya pertanyaan atau saran?
+                        Kirimkan pesan kepada kami.
+                    </p>
+
+                </div>
+
+
+                <!-- Form -->
+                
+                <form id="contact-form"
+                    class="bg-slate-800 p-8 rounded-2xl space-y-6">
+
+
+                    <!-- Nama -->
+                    <div>
+
+                        <label for="name"
+                               class="block mb-2 font-medium">
+                            Nama
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Masukkan nama Anda"
+                            class="w-full px-4 py-3
+                                   rounded-lg bg-slate-700
+                                   border border-slate-600
+                                   focus:outline-none
+                                   focus:ring-2
+                                   focus:ring-purple-500">
+
+                    </div>
+
+
+                    <!-- Email -->
+                    <div>
+
+                        <label for="email"
+                               class="block mb-2 font-medium">
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Masukkan email Anda"
+                            class="w-full px-4 py-3
+                                   rounded-lg bg-slate-700
+                                   border border-slate-600
+                                   focus:outline-none
+                                   focus:ring-2
+                                   focus:ring-purple-500">
+
+                    </div>
+
+
+                    <!-- Pesan -->
+                    <div>
+
+                        <label for="message"
+                               class="block mb-2 font-medium">
+                            Pesan
+                        </label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="5"
+                            placeholder="Tulis pesan Anda..."
+                            class="w-full px-4 py-3
+                                   rounded-lg bg-slate-700
+                                   border border-slate-600
+                                   focus:outline-none
+                                   focus:ring-2
+                                   focus:ring-purple-500"></textarea>
+
+                    </div>
+                    
+                    <p id="form-message"
+                    class="text-sm"
+                    role="status"
+                    aria-live="polite"></p>
+
+                    <!-- Tombol -->
+                    <button
+                        type="submit"
+                        class="w-full bg-purple-600
+                               hover:bg-purple-700
+                               py-3 rounded-lg
+                               font-semibold transition">
+
+                        Kirim Pesan
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-950
+                   border-t border-slate-800">
+
+        <div class="max-w-7xl mx-auto px-6 py-8">
+
+            <div class="flex flex-col md:flex-row
+                        items-center justify-between
+                        gap-4">
+
+                <div>
+
+                    <h2 class="text-xl font-bold text-white">
+                        FlipPlay
+                    </h2>
+
+                    <p class="text-sm mt-1 text-slate-400">
+                        Your Digital Entertainment Platform
+                    </p>
+
+                </div>
+
+                <p class="text-sm text-slate-500">
+                    © 2026 FlipPlay. All Rights Reserved.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+<script src="./scrip.js" defer></script>
+
+</body>
+
+</html>
