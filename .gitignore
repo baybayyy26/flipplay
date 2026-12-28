@@ -23,5 +23,14 @@ yarn-error.log
 /.zed
 
 # catatan belajar pribadi (tidak ikut ke GitHub)
-PANDUAN-DEMO-M5.md
+PANDUAN-*.md
+BELAJAR-*.md
+NASKAH-*.md
+KONTEKS-*.md
 catatan/
+
+# arsip & file sistem
+*.zip
+*.bundle
+Thumbs.db
+.DS_Store

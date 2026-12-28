@@ -8,7 +8,7 @@
 |
 | Origin = scheme + host + port.
 |   API FlipPlay  : http://127.0.0.1:8000
-|   Frontend React: http://localhost:5173   -> BEDA origin, jadi browser butuh izin CORS.
+|   Frontend Vite : http://localhost:5173   -> BEDA origin, jadi browser butuh izin CORS.
 | Postman TIDAK terkena CORS (CORS hanya aturan browser).
 */
 

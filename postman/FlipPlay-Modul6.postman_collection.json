@@ -1,8 +1,8 @@
 {
   "info": {
-    "_postman_id": "eb511d6d-11b0-4c4a-8ab8-491f49eecebb",
-    "name": "FlipPlay API - Modul 5",
-    "description": "Modul 5: JWT, middleware, role (user/creator), Creator Studio, file upload.\n\nSebelum Run: php artisan migrate:fresh --seed, php artisan storage:link, php artisan serve.\nAkun seeder (password semua: password): baybay = creator (id 1), vibetester = user (id 2), studiolain = creator (id 3).\nFile upload: set Settings > General > Working directory ke folder postman/ proyek ini.",
+    "_postman_id": "20c26e4a-b894-4da0-9306-1ee2b6aed230",
+    "name": "FlipPlay API - Modul 6",
+    "description": "Modul 6 (lanjutan Modul 5): JWT, middleware, role (user/creator), Creator Studio, file upload, sort=latest untuk frontend.\n\nSebelum Run: php artisan migrate:fresh --seed, php artisan storage:link, php artisan serve.\nAkun seeder (password semua: password): baybay = creator (id 1), vibetester = user (id 2), studiolain = creator (id 3).\nFile upload: set Settings > General > Working directory ke folder postman/ proyek ini.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -370,6 +370,50 @@
               ]
             },
             "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "GET katalog terbaru dulu ?sort=latest (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "const d = pm.response.json().data;",
+                  "pm.test(\"Urut dari id terbesar\", function () { pm.expect(d[0].id).to.be.at.least(d[d.length - 1].id); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/media?sort=latest",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "media"
+              ],
+              "query": [
+                {
+                  "key": "sort",
+                  "value": "latest"
+                }
+              ]
+            },
+            "description": "Dipakai halaman Beranda frontend supaya konten yang baru diunggah creator tampil paling atas.",
             "auth": {
               "type": "noauth"
             }

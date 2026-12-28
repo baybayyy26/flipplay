@@ -20,7 +20,10 @@ class MediaController extends Controller ///A_L2
             ->ofType($request->query('type'))     
             ->with('owner')                       /// [MODUL 5 - CREATOR STUDIO] ikut muat data creator pemilik line 21
             ->withCount('users')                  // 
-            ->orderBy('title')
+            /// [MODUL 6 - FRONTEND] ?sort=latest -> konten terbaru di atas, supaya upload creator langsung terlihat di halaman utama line 24 - 26
+            ->when($request->query('sort') === 'latest',
+                fn ($q) => $q->latest('id'),
+                fn ($q) => $q->orderBy('title'))
             ->paginate(10) ///
             ->withQueryString();                  
 

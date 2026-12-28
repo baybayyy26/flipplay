@@ -1,83 +1,211 @@
-# FlipPlay API — Modul 5 (JWT, Middleware, Role & File Storage)
+# FlipPlay
 
 > *Watch. Read. Find your vibe.*
 
-Lanjutan FlipPlay API Modul 4 (Laravel 12 REST API). Fitur baru di Modul 5:
+FlipPlay adalah platform katalog **anime, drama, manga, dan light novel**. Pengunjung bisa menjelajahi katalog, pengguna yang login bisa menyimpan konten favorit ke **My Vibe List**, dan akun **creator** bisa mengunggah konten baru beserta cover lewat **Creator Studio**.
 
-| Fitur | Implementasi |
+Proyek ini dikembangkan bertahap selama Praktikum Pemrograman Web Universitas Muhammadiyah Malang, dari halaman statis hingga aplikasi web yang menghubungkan frontend JavaScript dengan REST API Laravel.
+
+**Pengembang:** Aditiya Al Bayhaqy (202410370110502)
+
+## Daftar fitur
+
+| Fitur | Keterangan |
 | --- | --- |
-| Autentikasi JWT | `tymon/jwt-auth`, guard `api` driver `jwt`, endpoint register / login / logout / me |
-| Middleware | `auth:api` (wajib token → 401) dan `role:creator` (`RoleMiddleware` → 403) |
-| Public & protected route | Katalog & profil = public; `/me`, logout, vibe list, Creator Studio = protected |
-| Role | `user` (penonton) dan `creator` (pengunggah konten) di kolom `users.role` |
-| Creator Studio | CRUD konten khusus creator di `/api/studio/media`, creator hanya bisa mengubah kontennya sendiri |
-| File upload | Cover gambar (`jpg/jpeg/png/webp`, maks 2 MB) disimpan di disk `public`, dibuka lewat `cover_url` |
-| CORS | `config/cors.php`, origin frontend diatur lewat `FRONTEND_URL` di `.env` |
+| Katalog konten | Daftar anime, drama, manga, dan light novel dari database, terbaru di atas, dengan filter tipe |
+| Register & login | Akun baru otomatis ber-role `user`. Login menghasilkan token JWT |
+| Token JWT | Disimpan di `localStorage`, dikirim sebagai `Authorization: Bearer <token>` ke route yang diproteksi, dan di-blacklist saat logout |
+| My Vibe List | Pengguna yang login dapat menambah dan menghapus konten dari daftar pribadinya |
+| UI berbasis role | Menu **Creator Studio** hanya muncul untuk role `creator`. Tamu ditolak 401, role `user` ditolak 403 oleh server |
+| Creator Studio | Creator dapat menambah, mengubah, dan menghapus konten miliknya sendiri |
+| Upload cover | Cover dikirim dengan `FormData`, divalidasi (jpg/jpeg/png/webp, maks 2 MB), dan ditampilkan dari `cover_url` |
+| Loading & error | Setiap request menampilkan status loading. Error jaringan, 401, 403, 409, dan 422 (per field) ditampilkan di halaman |
+| Base URL terpusat | Alamat API diatur lewat `VITE_API_BASE_URL` di `frontend/.env` |
 
-## Requirement
+## Riwayat pengembangan
 
-- PHP 8.2+ (extension `zip`, `openssl`, `sodium`, `fileinfo` aktif), Composer
-- MySQL (Laragon / XAMPP)
+Setiap tahap modul tersimpan sebagai commit dan tag Git (`modul-2` sampai `modul-6`), sehingga progres dapat dilihat lewat tab **Commits** atau **Tags** di GitHub.
 
-## Setup
+| Tag | Tahap | Isi |
+| --- | --- | --- |
+| `modul-2` | Frontend statis | Landing page dan halaman The Vibe Grid (HTML, Tailwind CSS, JavaScript, data dari API publik) |
+| `modul-3` | PHP OOP | Prototipe backend di terminal: class `Media` dan turunannya, `User`, dan `VibeGrid` |
+| `modul-4` | REST API Laravel | Migrasi ke Laravel 12 + MySQL: CRUD media, relasi `belongsToMany` (Vibe List), validasi Form Request, API Resource |
+| `modul-5` | Autentikasi & otorisasi | JWT (`tymon/jwt-auth`), middleware role, Creator Studio, upload cover, CORS |
+| `modul-6` | Integrasi frontend | Frontend JavaScript (Vite) yang terhubung ke API: login, role UI, upload, loading/error, base URL dari `.env` |
+
+Modul 1 berisi persiapan lingkungan pengembangan sehingga tidak memiliki kode di repository ini.
+
+## Teknologi
+
+- **Backend:** Laravel 12, PHP 8.2+, MySQL, `tymon/jwt-auth` (JWT), Laravel Storage (disk `public`)
+- **Frontend:** HTML, CSS, JavaScript murni (ES Modules) dengan **Vite** sebagai dev server dan pembaca `.env`
+- **Testing:** Postman (`postman/FlipPlay-Modul6.postman_collection.json`)
+
+## Instalasi
+
+Prasyarat: PHP 8.2+ (extension `zip`, `openssl`, `sodium`, `fileinfo`), Composer, MySQL (misalnya Laragon), dan Node.js 18+.
+
+### 1. Backend (folder root)
 
 ```bash
 composer install
-composer require tymon/jwt-auth
-cp .env.example .env          # Windows CMD: copy .env.example .env
+cp .env.example .env            # Windows CMD: copy .env.example .env
 php artisan key:generate
-php artisan jwt:secret         # mengisi JWT_SECRET di .env
-php artisan migrate:fresh --seed   # buat database flipplay_modul5 -> jawab "yes"
-php artisan storage:link       # public/storage -> storage/app/public
-php artisan route:list --path=api
-php artisan serve
+php artisan jwt:secret
+php artisan migrate:fresh --seed   # buat database flipplay_modul6 -> jawab "yes"
+php artisan storage:link
 ```
+
+### 2. Frontend (folder `frontend/`)
+
+```bash
+cd frontend
+npm install
+cp .env.example .env            # Windows CMD: copy .env.example .env
+```
+
+## Menjalankan
+
+Gunakan dua terminal:
+
+| Terminal | Perintah | Alamat |
+| --- | --- | --- |
+| 1 — backend | `php artisan serve` | http://127.0.0.1:8000 |
+| 2 — frontend | `cd frontend` lalu `npm run dev` | http://localhost:5173 |
+
+Buka **http://localhost:5173** di browser.
 
 Akun seeder (password semua: `password`):
 
-| id | username | email | role |
-| --- | --- | --- | --- |
-| 1 | baybay | baybay@flipplay.test | creator (pemilik media 1–7) |
-| 2 | vibetester | tester@flipplay.test | user |
-| 3 | studiolain | studio@flipplay.test | creator (untuk tes konten milik creator lain → 403) |
-
-## Endpoint
-
-Base URL: `http://127.0.0.1:8000/api`. Route protected memakai header `Authorization: Bearer <token>`.
-
-| Akses | Method | Endpoint | Keterangan | Status |
-| --- | --- | --- | --- | --- |
-| Public | POST | `/auth/register` | Daftar akun (`role` opsional: `user`/`creator`, default `user`) | 201 / 422 |
-| Public | POST | `/auth/login` | Login, dapat token JWT | 200 / 401 / 422 |
-| Token | POST | `/auth/logout` | Token masuk blacklist | 200 / 401 |
-| Token | GET | `/me` | Profil pemilik token | 200 / 401 |
-| Public | GET | `/media` | Katalog (paginate 10), `?search=`, `?type=` | 200 |
-| Public | GET | `/media/{id}` | Detail media + `cover_url` + `owner` | 200 / 404 |
-| Public | GET | `/users`, `/users/{id}`, `/users/{id}/vibe-list` | Profil & vibe list | 200 / 404 |
-| Token | POST | `/users/{id}/vibe-list` | Tambah ke vibe list **sendiri**, body `{ "media_id": 1 }` | 201 / 401 / 403 / 409 / 422 |
-| Token | DELETE | `/users/{id}/vibe-list/{mediaId}` | Hapus dari vibe list **sendiri** | 200 / 401 / 403 / 404 |
-| Creator | GET | `/studio/media` | Konten milik creator yang login | 200 / 401 / 403 |
-| Creator | POST | `/studio/media` | Tambah konten + upload `cover` (form-data) | 201 / 401 / 403 / 422 |
-| Creator | GET | `/studio/media/{id}` | Detail konten sendiri | 200 / 403 / 404 |
-| Creator | PATCH | `/studio/media/{id}` | Ubah konten. Ganti cover: kirim **POST** + `_method=PATCH` (form-data) | 200 / 403 / 404 / 422 |
-| Creator | DELETE | `/studio/media/{id}` | Hapus konten + file cover | 200 / 403 / 404 |
-
-Body form-data `POST /studio/media`:
-
-| Key | Type | Contoh |
+| username | email | role |
 | --- | --- | --- |
-| `title` | Text | Solo Leveling |
-| `type` | Text | `anime` / `drama` / `manga` / `light_novel` |
-| `genres[]` | Text | Action (ulangi key untuk genre lain) |
-| `release_year` | Text | 2024 |
-| `rating`, `creator`, `total_units` | Text | opsional |
-| `cover` | File | gambar jpg/jpeg/png/webp, maks 2 MB |
+| baybay | baybay@flipplay.test | creator (pemilik media 1–7) |
+| vibetester | tester@flipplay.test | user |
+| studiolain | studio@flipplay.test | creator (untuk uji "konten milik creator lain" → 403) |
 
-## Testing Postman
+## Struktur folder
 
-Impor [`postman/FlipPlay-Modul5.postman_collection.json`](postman/FlipPlay-Modul5.postman_collection.json) (36 request, 6 folder). Sebelum **Run collection**:
+```
+flipplay-modul6/
+├── app/
+│   ├── Http/Controllers/     AuthController, MediaController, StudioMediaController, UserController
+│   ├── Http/Middleware/      RoleMiddleware (role:creator -> 403)
+│   ├── Http/Requests/        validasi (Register, Login, Media, StudioMedia, AddToVibeList)
+│   ├── Http/Resources/       format JSON (MediaResource berisi cover_url)
+│   └── Models/               User (JWTSubject, role), Media
+├── config/cors.php           izin origin frontend (FRONTEND_URL)
+├── database/                 migration + seeder (3 user, 7 media)
+├── routes/api.php            daftar endpoint: public / auth:api / role:creator
+├── postman/                  koleksi Postman + file contoh upload
+└── frontend/
+    ├── index.html            Beranda: katalog + My Vibe List
+    ├── login.html            halaman login
+    ├── register.html         halaman register
+    ├── studio.html           Creator Studio (khusus creator)
+    ├── .env.example          VITE_API_BASE_URL
+    └── src/
+        ├── config.js         membaca VITE_API_BASE_URL (satu-satunya sumber alamat API)
+        ├── api.js            apiRequest(): fetch + token Bearer + FormData
+        ├── session.js        simpan/hapus token & user di localStorage
+        ├── nav.js            menu sesuai role, cek token ke /api/me, logout
+        ├── ui.js             loading, pesan, error 422 per field
+        └── pages/            script per halaman (home, login, register, studio)
+```
 
-1. `php artisan migrate:fresh --seed` dan `php artisan serve`.
-2. Postman **Settings → General → Working directory** diarahkan ke folder `postman/` proyek ini (berisi file contoh upload).
+## Cara menggunakan fitur
 
-Token login otomatis disimpan ke variable collection (`token_creator`, `token_user`, `token_creator2`).
+Jalankan aplikasi terlebih dahulu (lihat bagian **Menjalankan**), lalu buka **http://localhost:5173**.
+
+### Sebagai pengunjung (tanpa login)
+1. Buka **Beranda** untuk melihat katalog. Konten terbaru tampil paling atas.
+2. Klik tombol tipe (**Semua**, **Anime**, **Drama**, **Manga**, **Light Novel**) untuk memfilter katalog.
+
+### Daftar dan masuk
+1. Klik **Daftar**, isi nama, username, email, dan password, lalu kirim. Akun baru ber-role `user` dan langsung login.
+2. Untuk akun yang sudah ada, klik **Masuk** lalu isi email dan password, atau pilih salah satu akun contoh di halaman login.
+3. Setelah login, navbar menampilkan `@username` beserta badge role.
+
+### My Vibe List (role `user` atau `creator`)
+1. Di Beranda, klik **+ Vibe List** pada kartu konten. Konten masuk ke bagian **My Vibe List**.
+2. Menambahkan konten yang sama dua kali akan ditolak dengan pesan 409.
+3. Klik **Hapus** pada item My Vibe List untuk mengeluarkannya.
+
+### Creator Studio (khusus role `creator`)
+1. Login sebagai creator (misalnya `baybay@flipplay.test`), lalu klik **Creator Studio** di navbar.
+2. **Tambah konten:** isi judul, tipe, dan data lainnya, pilih file cover (opsional), lalu klik **Unggah Konten**. Konten baru langsung tampil di Beranda.
+3. **Ubah konten:** klik **Edit** pada daftar konten, ubah data atau ganti cover, lalu klik **Simpan Perubahan**. Klik **Batal edit** untuk membatalkan.
+4. **Hapus konten:** klik **Hapus**, lalu klik sekali lagi pada **Yakin hapus?**. File cover ikut terhapus.
+5. Creator hanya dapat mengelola konten miliknya sendiri.
+
+### Logout
+Klik **Logout** di navbar. Token di-blacklist oleh server dan dihapus dari browser.
+
+## Alur autentikasi (JWT)
+
+1. **Login**: `login.html` mengirim `email` + `password` ke `POST /api/auth/login`. Jika benar, API membalas `token` (JWT, berlaku 60 menit sesuai `JWT_TTL`) beserta data `user` (termasuk `role`).
+2. **Simpan**: token dan user disimpan di `localStorage` (`flipplay_token`, `flipplay_user`) oleh `frontend/src/session.js`.
+3. **Kirim**: setiap request ke route yang diproteksi otomatis membawa header `Authorization: Bearer <token>` (`frontend/src/api.js`). Saat halaman dibuka, frontend mengecek token ke `GET /api/me`.
+4. **Logout**: frontend memanggil `POST /api/auth/logout` (token dimasukkan ke blacklist server), lalu menghapus token dari `localStorage`.
+
+Jika token kedaluwarsa atau sudah di-logout, server membalas 401 dan frontend menghapus sesi lalu meminta login ulang.
+
+## Dokumentasi endpoint API
+
+Base URL: `http://127.0.0.1:8000/api`. Kolom **Auth** = perlu header `Authorization: Bearer <token>`. Kolom **Role** = role yang diizinkan.
+
+| Method | Endpoint | Auth | Role | Deskripsi |
+| --- | --- | --- | --- | --- |
+| POST | `/auth/register` | Tidak | – | Daftar akun baru (`name`, `username`, `email`, `password`). Role default `user`. 201 / 422 |
+| POST | `/auth/login` | Tidak | – | Login dengan `email` + `password`, mengembalikan token JWT. 200 / 401 / 422 |
+| POST | `/auth/logout` | Ya (Bearer) | user, creator | Memasukkan token ke blacklist. 200 / 401 |
+| GET | `/me` | Ya (Bearer) | user, creator | Profil pemilik token (id, username, email, role). 200 / 401 |
+| GET | `/media` | Tidak | – | Katalog (paginate 10). Query: `search`, `type` (`anime`/`drama`/`manga`/`light_novel`), `sort=latest` (terbaru dulu) |
+| GET | `/media/{id}` | Tidak | – | Detail media, termasuk `cover_url` dan `owner`. 200 / 404 |
+| GET | `/users` | Tidak | – | Daftar user beserta jumlah Vibe List |
+| GET | `/users/{id}` | Tidak | – | Profil user + Vibe List-nya. 200 / 404 |
+| GET | `/users/{id}/vibe-list` | Tidak | – | Isi Vibe List seorang user |
+| POST | `/users/{id}/vibe-list` | Ya (Bearer) | user, creator (hanya milik sendiri) | Tambah media ke Vibe List, body `{ "media_id": 1 }`. 201 / 401 / 403 / 409 / 422 |
+| DELETE | `/users/{id}/vibe-list/{mediaId}` | Ya (Bearer) | user, creator (hanya milik sendiri) | Hapus media dari Vibe List. 200 / 401 / 403 / 404 |
+| GET | `/studio/media` | Ya (Bearer) | creator | Daftar konten milik creator yang login. 200 / 401 / 403 |
+| POST | `/studio/media` | Ya (Bearer) | creator | Tambah konten + upload `cover` (form-data, jpg/jpeg/png/webp, maks 2 MB). 201 / 401 / 403 / 422 |
+| GET | `/studio/media/{id}` | Ya (Bearer) | creator (pemilik) | Detail konten milik sendiri. 200 / 401 / 403 / 404 |
+| PATCH | `/studio/media/{id}` | Ya (Bearer) | creator (pemilik) | Ubah konten. Untuk ganti cover kirim **POST** + field `_method=PATCH` (form-data). 200 / 401 / 403 / 404 / 422 |
+| DELETE | `/studio/media/{id}` | Ya (Bearer) | creator (pemilik) | Hapus konten beserta file cover. 200 / 401 / 403 / 404 |
+
+File cover yang diunggah bisa dibuka langsung lewat `cover_url`, misalnya `http://127.0.0.1:8000/storage/covers/<nama-file>.png`. Alamat ini memerlukan `php artisan storage:link`.
+
+### Arti kode status
+
+| Kode | Arti | Contoh |
+| --- | --- | --- |
+| 200 OK | Permintaan berhasil | Login, ambil katalog, ubah konten |
+| 201 Created | Data baru berhasil dibuat | Register, tambah Vibe List, upload konten |
+| 401 Unauthorized | Belum login: token tidak dikirim, salah, kedaluwarsa, atau sudah di-logout | `GET /me` tanpa token, password salah saat login |
+| 403 Forbidden | Sudah login tetapi tidak berhak | Role `user` membuka Creator Studio, mengubah konten milik creator lain |
+| 404 Not Found | Data tidak ditemukan | `GET /media/999` |
+| 409 Conflict | Data sudah ada | Menambahkan media yang sama ke Vibe List dua kali |
+| 422 Unprocessable Content | Input tidak lolos validasi; pesan per field ada di `errors` | Field wajib kosong, cover bukan gambar atau lebih dari 2 MB |
+
+## Testing dengan Postman
+
+1. Impor `postman/FlipPlay-Modul6.postman_collection.json` (37 request, 6 folder).
+2. Jalankan `php artisan migrate:fresh --seed` dan `php artisan serve`.
+3. Arahkan **Settings → General → Working directory** ke folder `postman/` proyek ini, supaya file contoh upload ditemukan.
+4. Klik **Run collection**. Token login otomatis tersimpan ke variable collection.
+
+## Troubleshooting
+
+| Masalah | Penyebab dan solusi |
+| --- | --- |
+| Halaman menampilkan "Tidak bisa terhubung ke API" | `php artisan serve` belum berjalan, atau `VITE_API_BASE_URL` di `frontend/.env` salah. Jalankan backend lalu klik **Coba lagi** |
+| Muncul pesan "VITE_API_BASE_URL belum diatur" | File `frontend/.env` belum dibuat. Salin dari `frontend/.env.example`, lalu jalankan ulang `npm run dev` |
+| Perubahan `frontend/.env` tidak berpengaruh | Vite hanya membaca `.env` saat dijalankan. Hentikan (Ctrl+C) lalu jalankan ulang `npm run dev` |
+| Error CORS di Console browser | Alamat frontend belum diizinkan. Pastikan `FRONTEND_URL` di `.env` backend berisi alamat frontend (misalnya `http://localhost:5173`), lalu jalankan `php artisan config:clear` dan restart `php artisan serve` |
+| Port 8000 sudah dipakai aplikasi lain | Matikan aplikasi tersebut, atau jalankan `php artisan serve --port=8001` dan ubah `VITE_API_BASE_URL` menjadi `http://127.0.0.1:8001/api` |
+| Tiba-tiba diminta login ulang / logout membalas 401 | Token JWT berlaku 60 menit (`JWT_TTL=60`). Login ulang untuk mendapatkan token baru |
+| Gambar cover tidak tampil (404) | Jalankan `php artisan storage:link` |
+
+## Pengembangan UAP
+
+_Bagian ini diperbarui setelah Ujian Akhir Praktikum: deskripsi fitur baru sesuai Development Challenge, endpoint yang ditambahkan, dan bagian yang belum selesai atau masih memiliki kendala (jika ada)._

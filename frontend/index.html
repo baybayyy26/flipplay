@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipPlay - Beranda</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/index.html">Flip<span>Play</span></a>
+    <!-- [MODUL 6 - ROLE] isi menu dibuat oleh src/nav.js sesuai status login & role -->
+    <nav id="nav" class="nav" aria-label="Menu utama"></nav>
+  </header>
+  <div class="page-alert-wrap"><p id="page-alert" class="alert" role="status" hidden></p></div>
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">Watch. Read. Find your vibe.</p>
+      <h1>Anime, drama, manga, dan light novel dalam satu tempat.</h1>
+      <p class="hero-sub">Konten terbaru dari para creator FlipPlay tampil paling atas.</p>
+    </section>
+
+    <p id="action-alert" class="alert" role="status" hidden></p>
+
+    <section id="vibe-section" class="panel vibe-panel" hidden aria-labelledby="vibe-heading">
+      <h2 id="vibe-heading">My Vibe List</h2>
+      <div id="vibe-status" class="status" role="status" hidden></div>
+      <ul id="vibe-list" class="vibe-list"></ul>
+    </section>
+
+    <section aria-labelledby="catalog-heading">
+      <div class="section-head">
+        <h2 id="catalog-heading">Katalog FlipPlay</h2>
+        <div id="filters" class="filters" role="group" aria-label="Filter jenis">
+          <button type="button" class="chip is-active" data-type="">Semua</button>
+          <button type="button" class="chip" data-type="anime">Anime</button>
+          <button type="button" class="chip" data-type="drama">Drama</button>
+          <button type="button" class="chip" data-type="manga">Manga</button>
+          <button type="button" class="chip" data-type="light_novel">Light Novel</button>
+        </div>
+      </div>
+      <div id="catalog-status" class="status" role="status" aria-live="polite" hidden></div>
+      <div id="media-grid" class="media-grid"></div>
+    </section>
+  </main>
+  <script type="module" src="/src/pages/home.js"></script>
+</body>
+</html>

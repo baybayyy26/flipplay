@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Storage;
 class StudioMediaController extends Controller
 {
     /// [MODUL 5 - CREATOR STUDIO] READ: daftar konten milik creator yang sedang login line 18 - 27
-    public function index()
+    public function index() /// F2
     {
         $media = auth('api')->user()
             ->ownedMedia()
@@ -26,17 +26,17 @@ class StudioMediaController extends Controller
         return MediaResource::collection($media);
     }
 
-    /// [MODUL 5 - CREATOR STUDIO] CREATE: tambah konten + upload cover (201) line 30 - 47
-    public function store(StudioMediaRequest $request)
+
+    public function store(StudioMediaRequest $request) /// F1
     {
         $data = $request->safe()->except('cover');
 
-        /// [MODUL 5 - FILE UPLOAD] simpan file ke storage/app/public/covers, yang disimpan di DB hanya path-nya line 35 - 37
+      
         if ($request->hasFile('cover')) {
             $data['cover_path'] = $request->file('cover')->store('covers', 'public');
         }
 
-        /// [MODUL 5 - CREATOR STUDIO] pemilik = user dari token, BUKAN dari body (tidak bisa dipalsukan) line 40
+       
         $data['owner_id'] = auth('api')->id();
 
         $media = Media::create($data);
@@ -46,7 +46,7 @@ class StudioMediaController extends Controller
             ->setStatusCode(201);
     }
 
-    /// [MODUL 5 - CREATOR STUDIO] READ satu konten milik sendiri line 50 - 55
+    
     public function show(Media $media)
     {
         $this->ensureOwner($media);
@@ -54,7 +54,7 @@ class StudioMediaController extends Controller
         return new MediaResource($media->load('owner')->loadCount('users'));
     }
 
-    /// [MODUL 5 - CREATOR STUDIO] UPDATE: ubah konten, cover lama diganti kalau upload cover baru line 58 - 75
+    
     public function update(StudioMediaRequest $request, Media $media)
     {
         $this->ensureOwner($media);
@@ -74,7 +74,7 @@ class StudioMediaController extends Controller
         return new MediaResource($media->load('owner'));
     }
 
-    /// [MODUL 5 - CREATOR STUDIO] DELETE: hapus konten + file cover-nya line 78 - 91
+    
     public function destroy(Media $media)
     {
         $this->ensureOwner($media);
@@ -90,7 +90,7 @@ class StudioMediaController extends Controller
         ]);
     }
 
-    /// [MODUL 5 - CREATOR STUDIO] konten milik creator lain -> 403 Forbidden line 94 - 101
+   
     private function ensureOwner(Media $media): void
     {
         if (! $media->isOwnedBy(auth('api')->user())) {

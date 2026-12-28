@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -10,15 +10,14 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 
-// Model User = class User dari Modul 3 (pemilik My Vibe List).
-/// [MODUL 5 - JWT] implements JWTSubject: User bisa dijadikan isi token JWT line 15
+
 class User extends Authenticatable implements JWTSubject
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
+    
     use HasFactory, Notifiable;
 
-    /// [MODUL 5 - ROLE] konstanta nama role supaya tidak salah ketik line 21 - 22
-    public const ROLE_USER    = 'user';
+   
+    public const ROLE_USER    = 'user'; /// C1
     public const ROLE_CREATOR = 'creator';
 
     protected $fillable = [
@@ -55,15 +54,15 @@ class User extends Authenticatable implements JWTSubject
         return $this->hasMany(Media::class, 'owner_id');
     }
 
-    /// [MODUL 5 - ROLE] cek apakah user punya role tertentu, dipakai RoleMiddleware line 59 - 62
-    public function hasRole(string ...$roles): bool
+    
+    public function hasRole(string ...$roles): bool /// C2 
     {
         return in_array($this->role, $roles, true);
     }
 
-    // ---------- JWT (modul 2.1) ----------
+  
 
-    /// [MODUL 5 - JWT] identitas yang disimpan di token (claim "sub") = id user line 67 - 70
+    
     public function getJWTIdentifier()
     {
         return $this->getKey();

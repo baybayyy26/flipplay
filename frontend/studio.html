@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipPlay - Creator Studio</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/index.html">Flip<span>Play</span></a>
+    <!-- [MODUL 6 - ROLE] isi menu dibuat oleh src/nav.js sesuai status login & role -->
+    <nav id="nav" class="nav" aria-label="Menu utama"></nav>
+  </header>
+  <div class="page-alert-wrap"><p id="page-alert" class="alert" role="status" hidden></p></div>
+  <main class="container">
+    <!-- [MODUL 6 - ROLE] ditampilkan untuk tamu & role user, menggantikan isi studio -->
+    <section id="guard" class="panel guard" hidden>
+      <h1 id="guard-title">Memeriksa akses...</h1>
+      <p id="guard-text" class="muted"></p>
+      <div id="guard-server" class="status" role="status" hidden></div>
+      <p class="guard-actions"><a class="btn" href="/index.html">Ke Beranda</a> <a class="btn btn-primary" href="/login.html">Login sebagai creator</a></p>
+    </section>
+
+    <!-- [MODUL 6 - ROLE] hanya ditampilkan untuk role creator -->
+    <section id="studio" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Creator Studio</p>
+          <h1>Konten milik <span id="studio-owner"></span></h1>
+        </div>
+      </div>
+
+      <div class="studio-layout">
+        <section class="panel form-panel" aria-labelledby="form-title">
+          <h2 id="form-title">Tambah Konten Baru</h2>
+          <form id="media-form" novalidate>
+            <div class="field">
+              <label for="title">Judul</label>
+              <input id="title" name="title" type="text" placeholder="contoh: Solo Leveling">
+              <p class="field-error" data-error-for="title" hidden></p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="type">Jenis</label>
+                <select id="type" name="type">
+                  <option value="">Pilih jenis</option>
+                  <option value="anime">Anime</option>
+                  <option value="drama">Drama</option>
+                  <option value="manga">Manga</option>
+                  <option value="light_novel">Light Novel</option>
+                </select>
+                <p class="field-error" data-error-for="type" hidden></p>
+              </div>
+              <div class="field">
+                <label for="release_year">Tahun rilis</label>
+                <input id="release_year" name="release_year" type="number" placeholder="2024">
+                <p class="field-error" data-error-for="release_year" hidden></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="genres">Genre <span class="hint">(pisahkan dengan koma)</span></label>
+              <input id="genres" name="genres" type="text" placeholder="Action, Fantasy">
+              <p class="field-error" data-error-for="genres" hidden></p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="rating">Rating <span class="hint">(0-10)</span></label>
+                <input id="rating" name="rating" type="number" step="0.1" placeholder="8.5">
+                <p class="field-error" data-error-for="rating" hidden></p>
+              </div>
+              <div class="field">
+                <label for="total_units">Episode/Chapter</label>
+                <input id="total_units" name="total_units" type="number" placeholder="12">
+                <p class="field-error" data-error-for="total_units" hidden></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="creator">Studio / Penulis</label>
+              <input id="creator" name="creator" type="text" placeholder="A-1 Pictures">
+              <p class="field-error" data-error-for="creator" hidden></p>
+            </div>
+            <div class="field">
+              <label for="cover">Cover <span class="hint">(jpg/png/webp, maks 2 MB)</span></label>
+              <div class="cover-field">
+                <div id="cover-preview" class="cover-preview"></div>
+                <input id="cover" name="cover" type="file" accept=".jpg,.jpeg,.png,.webp">
+              </div>
+              <p class="field-error" data-error-for="cover" hidden></p>
+            </div>
+            <div class="form-actions">
+              <button id="submit-btn" class="btn btn-primary" type="submit">Unggah Konten</button>
+              <button id="cancel-edit" class="btn btn-ghost" type="button" hidden>Batal edit</button>
+            </div>
+            <p id="form-alert" class="alert" role="status" hidden></p>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="list-heading">
+          <h2 id="list-heading">Konten Saya</h2>
+          <div id="list-status" class="status" role="status" aria-live="polite" hidden></div>
+          <div id="studio-list" class="studio-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/src/pages/studio.js"></script>
+</body>
+</html>

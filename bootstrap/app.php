@@ -18,7 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         /// [MODUL 5 - MIDDLEWARE] daftarkan RoleMiddleware dengan nama alias "role" line 21 - 23
-        $middleware->alias([
+        $middleware->alias([ /// D2
             'role' => RoleMiddleware::class,
         ]);
 
