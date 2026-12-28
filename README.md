@@ -1,22 +1,22 @@
-# FlipPlay — Modul 1 (Landing Page)
+# FlipPlay — Modul 2 (JavaScript & API Publik)
 
 > *Watch. Read. Find your vibe.*
 
-Landing page FlipPlay yang dibangun dengan **HTML semantik** dan **Tailwind CSS v4**, responsif untuk desktop, tablet, dan mobile. Struktur halaman: navbar, hero section, content section, contact form, dan footer.
+Lanjutan landing page Modul 1 dengan JavaScript: manipulasi DOM, event handler, dan halaman **The Vibe Grid** yang mengambil katalog anime dari API publik menggunakan `fetch` lengkap dengan loading dan error state.
 
 ## Menjalankan
 
 ```bash
 npm install
-npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch
+npm run build   # membuat src/output.css dari Tailwind
+npm start       # http://127.0.0.1:5173
 ```
-
-Buka `src/index.html` di browser (misalnya dengan ekstensi Live Server).
 
 ## Struktur
 
 | File | Fungsi |
 | --- | --- |
-| `src/index.html` | Landing page dengan elemen semantik (`header`, `nav`, `main`, `section`, `footer`) |
-| `src/input.css` → `src/output.css` | Sumber dan hasil build Tailwind CSS |
-| `src/scrip.js` | Toggle menu navigasi pada layar kecil |
+| `src/index.html`, `src/landing.js` | Landing page dan menu responsif |
+| `src/vibe.html`, `src/vibe.js` | The Vibe Grid: mengambil dan menampilkan data anime |
+| `src/main.css` → `src/output.css` | Sumber dan hasil build Tailwind CSS |
+| `server.cjs` | Server statis sederhana untuk menjalankan halaman |
