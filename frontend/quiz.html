@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- UAP: Kerangka halaman kuis: skor, sinopsis, 4 tombol judul, hasil jawaban -->
+<!-- Kebutuhan 1-3 di frontend, Teknis 5 (sebelum dijawab hanya sinopsis + pilihan judul, tanpa cover) -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipPlay - Kuis Tebak Judul</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/index.html">Flip<span>Play</span></a>
+    <nav id="nav" class="nav" aria-label="Menu utama"></nav>
+  </header>
+  <div class="page-alert-wrap"><p id="page-alert" class="alert" role="status" hidden></p></div>
+  <main class="container quiz-wrap">
+    <!-- [UAP - KUIS] tampil kalau belum login: semua operasi kuis wajib login -->
+    <section id="quiz-guard" class="panel guard" hidden>
+      <h1>Kamu belum login</h1>
+      <p class="muted">Kuis tebak judul hanya untuk pengguna yang sudah login, karena soal dan skor disimpan per akun.</p>
+      <p class="guard-actions"><a class="btn btn-primary" href="/login.html">Login</a></p>
+    </section>
+
+    <section id="quiz" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Kuis FlipPlay</p>
+          <h1>Tebak judul dari sinopsisnya</h1>
+        </div>
+        <!-- [UAP - KUIS] skor milik user yang login: GET /api/quiz/score -->
+        <div id="quiz-score" class="quiz-score" aria-live="polite">Skor: -</div>
+      </div>
+
+      <p id="quiz-alert" class="alert" role="status" hidden></p>
+      <div id="quiz-status" class="status" role="status" hidden></div>
+
+      <!-- [UAP - KUIS] sebelum dijawab: HANYA sinopsis + 4 pilihan judul, tanpa cover -->
+      <article id="quiz-card" class="panel quiz-card" hidden>
+        <p class="eyebrow">Sinopsis</p>
+        <p id="quiz-synopsis" class="quiz-synopsis"></p>
+        <div id="quiz-options" class="quiz-options" role="group" aria-label="Pilihan judul"></div>
+        <!-- [UAP - KUIS] setelah dijawab: hasil + judul benar (+ cover) dari backend -->
+        <div id="quiz-result" class="quiz-result" hidden></div>
+      </article>
+
+      <p class="quiz-actions"><button id="new-question" type="button" class="btn btn-primary">Ambil Soal Baru</button></p>
+    </section>
+  </main>
+  <script type="module" src="/src/pages/quiz.js"></script>
+</body>
+</html>

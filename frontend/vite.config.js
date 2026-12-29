@@ -1,3 +1,5 @@
+/// UAP: Tambahan pendaftaran halaman quiz.html ke Vite (cari komentar [UAP])
+/// Pendukung Teknis 4 (halaman kuis ikut dibangun frontend)
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
@@ -15,6 +17,7 @@ export default defineConfig({
         login: resolve(__dirname, 'login.html'),
         register: resolve(__dirname, 'register.html'),
         studio: resolve(__dirname, 'studio.html'),
+        quiz: resolve(__dirname, 'quiz.html'), /// [UAP] halaman kuis tebak judul
       },
     },
   },

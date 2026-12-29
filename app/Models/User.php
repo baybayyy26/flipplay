@@ -1,4 +1,6 @@
 <?php
+/// UAP: Tambahan relasi quizQuestions() -> satu user punya banyak soal (cari komentar [UAP])
+/// Teknis 3 (soal dibuat atas nama user login), Aturan 5 (skor hanya dihitung dari soal milik sendiri)
 
 namespace App\Models;
 
@@ -41,6 +43,12 @@ class User extends Authenticatable implements JWTSubject
             'password' => 'hashed',
         ];
     }
+    /// [UAP - KUIS] satu user punya banyak soal kuis (relasi one-to-many ke quiz_questions)
+    public function quizQuestions(): HasMany
+    {
+        return $this->hasMany(QuizQuestion::class);  // ⭐ relasi untuk Teknis 3 & Aturan 5
+    }
+
     /// [MODUL 4 - RELASI] many-to-many: Vibe List user, lewat tabel pivot media_user
 
     public function media(): BelongsToMany

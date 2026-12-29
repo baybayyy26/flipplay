@@ -1,3 +1,5 @@
+/* UAP: Tambahan tampilan halaman kuis (bagian paling bawah file) */
+/* Pendukung Kebutuhan 1-3 (tampilan soal, pilihan, hasil, skor) */
 /* =====================================================================
    FlipPlay - tampilan frontend Modul 6
    ===================================================================== */
@@ -179,3 +181,23 @@ h1, h2, h3 { line-height: 1.25; }
   .field-row { grid-template-columns: 1fr; }
   .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }
+
+/* ---------- [UAP] kuis tebak judul ---------- */
+.quiz-wrap { max-width: 760px; }
+.quiz-score { font-weight: 700; padding: 8px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.quiz-card { margin-top: 16px; }
+.quiz-synopsis { font-size: 1.05rem; line-height: 1.6; margin: 0 0 18px; }
+.quiz-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.quiz-option { text-align: left; padding: 12px 14px; white-space: normal; }
+.quiz-option.is-picked { outline: 2px solid var(--info-ink); }
+.quiz-option.is-correct { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-ink); }
+.quiz-option.is-wrong { background: var(--err-bg); color: var(--err-ink); border-color: var(--err-ink); }
+.quiz-option.is-correct:disabled, .quiz-option.is-wrong:disabled { opacity: 1; font-weight: 700; }
+.quiz-result { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: center; margin-top: 18px; padding: 14px; border-radius: 10px; }
+.quiz-result.is-correct { background: var(--ok-bg); }
+.quiz-result.is-wrong { background: var(--err-bg); }
+.quiz-result-text p { margin: 4px 0 0; }
+.quiz-cover { border-radius: 8px; overflow: hidden; }
+.quiz-actions { margin-top: 16px; }
+@media (max-width: 560px) { .quiz-options { grid-template-columns: 1fr; } }
+

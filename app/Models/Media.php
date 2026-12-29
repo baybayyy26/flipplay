@@ -1,4 +1,6 @@
 <?php
+/// UAP: Tambahan synopsis ke daftar kolom yang boleh diisi (cari komentar [UAP])
+/// Teknis 2 (media punya sinopsis untuk soal kuis)
 
 namespace App\Models;
 
@@ -26,6 +28,7 @@ class Media extends Model
         'total_units',
         'owner_id',   /// [MODUL 5 - CREATOR STUDIO] diisi otomatis dari user yang login
         'cover_path', /// [MODUL 5 - FILE UPLOAD] lokasi file cover di storage
+        'synopsis',   /// [UAP - KUIS] sinopsis untuk soal kuis
     ];
 
     // Casting: genres (JSON di database) otomatis jadi array PHP, rating jadi float

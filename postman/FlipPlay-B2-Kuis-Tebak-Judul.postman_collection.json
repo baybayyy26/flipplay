@@ -1,0 +1,911 @@
+{
+  "info": {
+    "name": "FlipPlay B2 - Kuis Tebak Judul (UAP)",
+    "description": "Challenge B2. Jalankan berurutan: folder A (login), lalu B. Request bertanda (benar) di folder C butuh lihat database.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "A. Login dulu (isi token)",
+      "description": "",
+      "item": [
+        {
+          "name": "Login creator - baybay (simpan token_creator)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"baybay@flipplay.test\",\n  \"password\": \"password\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('token_creator', pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login user - vibetester (simpan token_user)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"tester@flipplay.test\",\n  \"password\": \"password\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('token_user', pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B. Endpoint & aturan bisnis",
+      "description": "",
+      "item": [
+        {
+          "name": "1. Ambil soal (201) - tanpa jawaban benar & tanpa cover",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quiz/questions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "quiz",
+                "questions"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_creator}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Kebutuhan 1: ada sinopsis + 4 pilihan judul', () => { pm.expect(d.synopsis).to.be.a('string'); pm.expect(d.options).to.have.lengthOf(4); });",
+                  "pm.test('Aturan 1: 4 pilihan berbeda', () => pm.expect(new Set(d.options.map(o => o.id)).size).to.eql(4));",
+                  "pm.test('Aturan 2: tidak ada media_id / is_correct / correct_answer', () => { const s = JSON.stringify(pm.response.json()); ['media_id','is_correct','correct_answer','answer_media_id'].forEach(k => pm.expect(s).to.not.include(k)); });",
+                  "pm.test('Teknis 5: tidak ada cover sebelum dijawab', () => pm.expect(JSON.stringify(d)).to.not.include('cover'));",
+                  "pm.collectionVariables.set('question_id', d.id);",
+                  "pm.collectionVariables.set('option_ids', JSON.stringify(d.options.map(o => o.id)));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Ambil soal tanpa login (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quiz/questions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "quiz",
+                "questions"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 401 (wajib login)', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. Ambil soal lagi walau soal 1 belum dijawab (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quiz/questions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "quiz",
+                "questions"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_creator}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Kebutuhan 1: soal baru boleh diambil walau soal sebelumnya belum dijawab', () => pm.expect(d.id).to.not.eql(Number(pm.collectionVariables.get('question_id'))));",
+                  "const all = [1,2,3,4,5,6,7].filter(i => !d.options.map(o => o.id).includes(i));",
+                  "pm.collectionVariables.set('question_id2', d.id);",
+                  "pm.collectionVariables.set('outside_id', all[0]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. Jawab dengan media_id yang tidak ada di katalog (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quiz/questions/{{question_id}}/answer",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "quiz",
+                "questions",
+                "{{question_id}}",
+                "answer"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_creator}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"media_id\": 999\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 422 (Teknis 4: ID tidak ada di katalog ditolak)', () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. User lain menjawab soal milik baybay (403)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quiz/questions/{{question_id}}/answer",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "quiz",
+                "questions",
+                "{{question_id}}",
+                "answer"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_user}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"media_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403 (Aturan 5: hanya boleh menjawab soal milik sendiri)', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6. Jawab soal 1 dengan pilihan pertama (200) - backend menentukan benar/salah",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quiz/questions/{{question_id}}/answer",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "quiz",
+                "questions",
+                "{{question_id}}",
+                "answer"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_creator}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"media_id\": {{first_option}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('first_option', JSON.parse(pm.collectionVariables.get('option_ids'))[0]);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Kebutuhan 2: ada hasil benar/salah', () => pm.expect(d.is_correct).to.be.a('boolean'));",
+                  "pm.test('Aturan 2: judul benar baru dikirim setelah dijawab', () => pm.expect(d.correct_answer.title).to.be.a('string'));",
+                  "pm.test('Aturan 3: hasil sesuai perbandingan jawaban vs kunci di backend', () => pm.expect(d.is_correct).to.eql(d.your_answer.id === d.correct_answer.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "7. Jawab soal yang sama sekali lagi (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quiz/questions/{{question_id}}/answer",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "quiz",
+                "questions",
+                "{{question_id}}",
+                "answer"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_creator}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"media_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409 (Aturan 4: satu soal hanya boleh dijawab sekali)', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8. Jawab soal 2 dengan media di luar 4 pilihan + kirim is_correct palsu (200, salah)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quiz/questions/{{question_id2}}/answer",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "quiz",
+                "questions",
+                "{{question_id2}}",
+                "answer"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_creator}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"media_id\": {{outside_id}},\n  \"is_correct\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 (bukan ditolak)', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Teknis 4: media di luar 4 pilihan dihitung SALAH', () => { pm.expect(d.in_options).to.eql(false); pm.expect(d.is_correct).to.eql(false); });",
+                  "pm.test('Aturan 3: is_correct kiriman frontend diabaikan', () => pm.expect(d.is_correct).to.eql(false));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "9. Lihat skor sendiri (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quiz/score",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "quiz",
+                "score"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_creator}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Kebutuhan 3: skor = jumlah jawaban benar milik baybay', () => { pm.expect(d.username).to.eql('baybay'); pm.expect(d.score).to.be.at.most(d.answered); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "10. Skor user lain hanya miliknya sendiri (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quiz/score",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "quiz",
+                "score"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_user}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Aturan 5: vibetester melihat skornya sendiri, bukan skor baybay', () => pm.expect(pm.response.json().data.username).to.eql('vibetester'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "11. Lihat skor tanpa login (401)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quiz/score",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "quiz",
+                "score"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "12. Jawab soal yang tidak ada (404)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quiz/questions/99999/answer",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "quiz",
+                "questions",
+                "99999",
+                "answer"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_creator}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"media_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C. Bukti jawaban BENAR (lihat database dulu)",
+      "description": "Ambil soal (13a), lihat kolom media_id di tabel quiz_questions baris terakhir, isi variabel correct_id, lalu jalankan 13b.",
+      "item": [
+        {
+          "name": "13a. Ambil soal untuk dijawab benar (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quiz/questions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "quiz",
+                "questions"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_creator}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('question_id_c', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "13b. Jawab dengan media_id dari database (200, benar, skor +1)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/quiz/questions/{{question_id_c}}/answer",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "quiz",
+                "questions",
+                "{{question_id_c}}",
+                "answer"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_creator}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"media_id\": {{correct_id}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('is_correct true, skor bertambah', () => { pm.expect(pm.response.json().data.is_correct).to.eql(true); pm.expect(pm.response.json().score).to.be.at.least(1); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api"
+    },
+    {
+      "key": "token_creator",
+      "value": ""
+    },
+    {
+      "key": "token_user",
+      "value": ""
+    },
+    {
+      "key": "question_id",
+      "value": ""
+    },
+    {
+      "key": "option_ids",
+      "value": ""
+    },
+    {
+      "key": "question_id2",
+      "value": ""
+    },
+    {
+      "key": "outside_id",
+      "value": ""
+    },
+    {
+      "key": "question_id_c",
+      "value": ""
+    },
+    {
+      "key": "correct_id",
+      "value": ""
+    },
+    {
+      "key": "first_option",
+      "value": ""
+    }
+  ]
+}

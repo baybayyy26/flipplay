@@ -1,3 +1,5 @@
+/// UAP: Tambahan menu Kuis untuk user yang sudah login (cari komentar [UAP])
+/// Pendukung Teknis 4 (fitur kuis bisa dibuka dari frontend)
 // =====================================================================
 // [MODUL 6 - ROLE] Navigasi yang menyesuaikan status login & role
 // =====================================================================
@@ -54,6 +56,9 @@ export function renderNav(activePage) {
   if (isCreator()) {
     nav.append(link('/studio.html', 'Creator Studio', 'studio'));
   }
+
+  /// [UAP - KUIS] menu Kuis untuk semua user yang sudah login
+  nav.append(link('/quiz.html', 'Kuis', 'quiz'));
 
   const chip = el('span', 'user-chip');
   chip.append(el('span', 'user-name', `@${user.username}`), el('span', `role-badge role-${user.role}`, user.role));
